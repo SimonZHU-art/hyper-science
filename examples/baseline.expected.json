@@ -1,0 +1,13 @@
+{
+  "case_id": "01-baseline",
+  "status": "needs_evidence",
+  "auto_execute": false,
+  "notes": [
+    "Expected contract example: the abstract contains the quote and both endpoints resolve. The effect in the target setting still needs evidence. This is not a generated application result."
+  ],
+  "mapping_closed": true,
+  "source_reading": "abstract_only",
+  "observable_unit": "minutes",
+  "retained_source_ids": ["S-ERG"],
+  "mapped_relation_ids": ["R-A"]
+}

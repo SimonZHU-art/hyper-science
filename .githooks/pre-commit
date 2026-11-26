@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keep the user-requested daily limit active for this checkout.
+exec python3 tools/commit_budget.py
