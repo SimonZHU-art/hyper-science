@@ -4,6 +4,8 @@ Start: **2026-11-26**. Target completion: **2026-12-05**, ten calendar days. Abs
 
 The user requested real incremental development and direct pushes to the public repository `SimonZHU-art/hyper-science`, with an explanation after every commit. Development sessions are scheduled twice daily, at 10:15 and 18:15. A commit happens when its coherent change and checks are ready, so actual commit times and intervals vary with the work. The setup commit is an additional first-day commit. There is a hard maximum of three project commits per calendar day.
 
+Each morning session targets a push and report by **12:15**; each evening session targets **20:15**, with the scheduler explicitly set to America/Los_Angeles. Record missed targets and recovery actions. The S02 morning target was missed on Nov 26: the trigger was recorded at 10:24, but actual work was first observed at 15:59. The intervening execution delay is unexplained. S02 is being completed in the afternoon; S03 retains the evening slot and one remaining first-day commit allowance after S02.
+
 No empty commits, fabricated failures, backdated timestamps, rewritten authorship, or prebuilt changes released on a cosmetic schedule. A session may produce no commit when a check fails or the next slice needs more work. Successful slices are committed and pushed directly without another approval request. Missed sessions do not justify exceeding the daily limit. The cutoff is a stop condition, not a reason to claim unfinished features are complete.
 
 ## Planned slices

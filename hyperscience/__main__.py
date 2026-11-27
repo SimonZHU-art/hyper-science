@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .contracts import CaseError, ResearchCase
+from .evaluation import evaluate_case
 
 
 def main() -> int:
@@ -13,10 +14,27 @@ def main() -> int:
     inspect = commands.add_parser("inspect", help="Validate and summarize a case envelope")
     inspect.add_argument("case", type=Path)
     inspect.add_argument("--json", action="store_true", help="Print a machine-readable summary")
+    solve = commands.add_parser("solve", help="Evaluate an offline evidence and mapping case")
+    solve.add_argument("case", type=Path)
+    solve.add_argument("--output", type=Path, help="Write the result as JSON; defaults to stdout")
     args = parser.parse_args()
     try:
         case = ResearchCase.load(args.case)
-    except CaseError as error:
+        if args.command == "solve":
+            if args.output is not None and (
+                args.output.resolve() == args.case.resolve()
+                or (args.output.exists() and args.output.samefile(args.case))
+            ):
+                raise CaseError("The output path must not overwrite the input case.")
+            result = json.dumps(evaluate_case(case), ensure_ascii=False, indent=2) + "\n"
+            if args.output is None:
+                print(result, end="")
+            else:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(result, encoding="utf-8")
+                print(f"Wrote {args.output}")
+            return 0
+    except (CaseError, OSError) as error:
         parser.error(str(error))
     if args.json:
         print(json.dumps(case.inspection(), ensure_ascii=False, indent=2))

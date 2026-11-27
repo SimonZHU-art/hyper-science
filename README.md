@@ -6,18 +6,20 @@ This repository reconstructs the workflow described in the **Hyper Science Stude
 
 ## Current milestone
 
-**P0: requirements and offline contracts.** The repository contains all 12 supplied synthetic cases, the unchanged independent checker, a validated case loader, and a command-line case inspector. Discovery, a browser interface, persistence, and export are planned; they are not implemented yet. No scientific result is claimed by passing a software fixture.
+**P1, first slice: offline evidence and baseline mapping.** The command line can now ground explicitly stated units in the original question, locate a quote in its designated abstract, preserve metadata-only records as references, and check graph endpoint IDs. Four application-generated cases (01, 02, 03 and 07) pass the unchanged supplied checker. All 12 supplied cases are preserved, but complete application coverage is still in progress. Discovery, a browser interface, persistence, and export are planned; they are not implemented yet. No scientific result is claimed by passing a software fixture.
 
 Python 3.11 or newer is sufficient for the current slice. It has no third-party runtime dependencies.
 
 ```sh
 python3 -m hyperscience inspect fixtures/01-baseline.json
-python3 -m hyperscience inspect fixtures/11-two-exports.json --json
-python3 tools/check.py --self-test
+python3 -m hyperscience solve fixtures/01-baseline.json --output outputs/01-baseline.json
+python3 tools/check.py outputs --case 01-baseline
 python3 -m unittest discover -s tests -v
 ```
 
-The checker self-test verifies the **checker**, not the application's 12 acceptance outcomes. `examples/baseline.expected.json` is the documented expected baseline, not an application-generated result.
+Omit `--output` to print the computed JSON. The baseline stays `needs_evidence`: locating a quote and connecting graph IDs cannot establish that its mechanism transfers successfully to the target problem. See [docs/evidence-checks.md](docs/evidence-checks.md) for the implemented checks and their limits.
+
+`python3 tools/check.py --self-test` verifies the **checker**, not the application's 12 acceptance outcomes. `examples/baseline.expected.json` is the documented expected baseline, not an application-generated result. Actual CLI results go to the ignored `outputs/` directory.
 
 ## Workflow being built
 
