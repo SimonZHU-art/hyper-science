@@ -13,7 +13,7 @@ The `solve` command evaluates supplied data without a network or model call. It 
 | Mapping | Resolve native entity and relation IDs to registered target endpoints; diagnose missing endpoints and extra choices | ID closure is not a check of scientific roles, direction compatibility or successful transfer |
 | Prerequisites | An explicit present/absent conflict blocks adoption; unobserved conditions remain unknown | Current checks use structured assertions, not independent measurements |
 
-Word unit aliases are case-insensitive, but symbols are case-sensitive: `m` can mean meters here, while `M` remains unrecognized. All offsets use Python Unicode character indices in the original text, not UTF-8 bytes or JavaScript UTF-16 code units. The content digest identifies the exact supplied abstract. If a source has no version, its version remains null instead of being invented; persistent version assignment follows in S03.
+Word unit aliases are case-insensitive, but symbols are case-sensitive: `m` can mean meters here, while `M` remains unrecognized. All offsets use Python Unicode character indices in the original text, not UTF-8 bytes or JavaScript UTF-16 code units. The content digest identifies the exact supplied abstract. Offline inputs without a source version retain null instead of an invented version. The [local store](persistence.md) now assigns persistent source versions and exposes the exact snapshots pinned to a confirmed frame.
 
 ## Reading a result
 

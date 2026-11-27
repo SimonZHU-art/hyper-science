@@ -3,9 +3,12 @@
 import argparse
 import json
 from pathlib import Path
+import sqlite3
 
 from .contracts import CaseError, ResearchCase
 from .evaluation import evaluate_case
+from .storage import StoreError
+from .storage_cli import STORAGE_COMMANDS, configure_storage_commands, run_storage_command
 
 
 def main() -> int:
@@ -17,8 +20,12 @@ def main() -> int:
     solve = commands.add_parser("solve", help="Evaluate an offline evidence and mapping case")
     solve.add_argument("case", type=Path)
     solve.add_argument("--output", type=Path, help="Write the result as JSON; defaults to stdout")
+    configure_storage_commands(commands)
     args = parser.parse_args()
     try:
+        if args.command in STORAGE_COMMANDS:
+            print(json.dumps(run_storage_command(args), ensure_ascii=False, indent=2))
+            return 0
         case = ResearchCase.load(args.case)
         if args.command == "solve":
             if args.output is not None and (
@@ -34,7 +41,7 @@ def main() -> int:
                 args.output.write_text(result, encoding="utf-8")
                 print(f"Wrote {args.output}")
             return 0
-    except (CaseError, OSError) as error:
+    except (CaseError, StoreError, OSError, UnicodeError, json.JSONDecodeError, sqlite3.Error) as error:
         parser.error(str(error))
     if args.json:
         print(json.dumps(case.inspection(), ensure_ascii=False, indent=2))
