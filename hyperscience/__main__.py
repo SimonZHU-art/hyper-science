@@ -20,9 +20,23 @@ def main() -> int:
     solve = commands.add_parser("solve", help="Evaluate an offline evidence and mapping case")
     solve.add_argument("case", type=Path)
     solve.add_argument("--output", type=Path, help="Write the result as JSON; defaults to stdout")
+    serve = commands.add_parser("serve", help="Start the local HTTP API (requires API dependencies)")
+    serve.add_argument("--db", type=Path, default=Path("data/hyperscience.sqlite3"))
+    serve.add_argument("--host", choices=("127.0.0.1", "localhost", "::1"), default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8820)
     configure_storage_commands(commands)
     args = parser.parse_args()
     try:
+        if args.command == "serve":
+            if not 0 <= args.port <= 65535:
+                raise CaseError("Port must be between 0 and 65535.")
+            try:
+                import uvicorn
+                from .api import create_app
+            except ModuleNotFoundError:
+                parser.error("Install API dependencies with: python3 -m pip install -r requirements.txt")
+            uvicorn.run(create_app(args.db), host=args.host, port=args.port)
+            return 0
         if args.command in STORAGE_COMMANDS:
             print(json.dumps(run_storage_command(args), ensure_ascii=False, indent=2))
             return 0
