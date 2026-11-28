@@ -16,6 +16,7 @@ All routes below start with `/api`. Requests and responses use JSON.
 | --- | --- |
 | `GET /health` | Service liveness and offline mode; not a scientific-validity or continuous storage-readiness check |
 | `GET /openapi.json` | Generated request/response contract; no CDN assets required |
+| `GET /examples/baseline` | Unchanged synthetic teaching input; no record creation or expected result |
 | `GET /topics` | List topic summaries |
 | `POST /topics` | Create an unconfirmed topic from original question, frame and optional brief/sources |
 | `POST /topics/import` | Import the topic/frame/source portion of a case envelope; does not save a candidate or confirm a frame |
@@ -37,6 +38,8 @@ curl -sS -H 'Content-Type: application/json' --data-binary @fixtures/01-baseline
 
 Use the returned topic ID to confirm with `{"expected_revision": 1, "confirmed_by": "synthetic-demo"}`. Draft updates accept `{"expected_revision": 1, "frame": {...}}`. The expected revision is a JSON integer, not a string or Boolean. A stale revision returns a conflict instead of replacing another edit. Confirmation of an unchanged draft/source set is idempotent; changed sources require a new draft revision before another confirmation.
 
+An intake draft may start without objects or outcomes. Confirmation requires at least one object and observable; an empty frame returns 422 without creating a confirmed version. When `frontend/dist/index.html` exists at app creation, `/` also serves the built browser workbench. API paths retain their JSON responses and errors.
+
 A saved-frame evaluation accepts only `case_id` (optional), `native` and `draft`. It loads the question, frame and pinned sources itself. `native.source_id` refers to the source's original ID within that topic; the response also supplies persistent source IDs and local versions. The returned `frame_reference`, `source_references` and `evaluation` keep provenance separate from the scientific checks. This operation does not yet save a discovery run, candidate or validation plan.
 
 ## Errors and scientific outcomes
@@ -54,6 +57,6 @@ Errors have the form `{"error": {"code": "conflict", "message": "...", "details"
 
 `needs_evidence`, `rejected_evidence` and `blocked` are meaningful evaluation results and can accompany HTTP 200. Locating a quote or successfully handling a request does not establish empirical support. Automatic execution remains false.
 
-Command envelopes reject extra fields; typed research records preserve additional provenance/annotations. Original question text is not trimmed. Domain checks still run after type validation. Validation errors identify the field but omit the full input body; storage errors omit raw SQL and filesystem details. No permissive cross-origin access is enabled; the later local frontend can use a same-origin development proxy.
+Command envelopes reject extra fields; typed research records preserve additional provenance/annotations. Original question text is not trimmed. Domain checks still run after type validation. Validation errors identify the field but omit the full input body; storage errors omit raw SQL and filesystem details. No permissive cross-origin access is enabled; the built UI shares the API origin and Vite development uses a local proxy.
 
 The implementation follows the official [Pydantic strict-validation conventions](https://docs.pydantic.dev/latest/concepts/strict_mode/) and [FastAPI exception-handler interface](https://fastapi.tiangolo.com/tutorial/handling-errors/). Package versions and actual behavior are pinned and tested in this repository; the four fixed-case expectations still come only from the unchanged independent test contract.

@@ -65,6 +65,32 @@ class ResearchApiTests(unittest.TestCase):
         self.assertEqual(self.request_ok("GET", f"/api/topics/{topic['topic_id']}"), topic)
         self.assertEqual(len(self.request_ok("GET", "/api/topics")), 1)
 
+    def test_example_route_serves_unchanged_synthetic_input_without_creating_records(self):
+        self.assertEqual(self.request_ok("GET", "/api/examples/baseline"), self.case)
+        self.assertEqual(self.request_ok("GET", "/api/topics"), [])
+
+    def test_empty_intake_can_be_saved_but_not_confirmed_before_an_outcome_exists(self):
+        topic = self.request_ok("POST", "/api/topics", {
+            "original_question": "Which intervention changes wait time?",
+            "frame": {"target_field": "Logistics", "entities": [], "observables": []},
+        }, status=201)
+        self.assert_error(self.client.post(f"/api/topics/{topic['topic_id']}/frames", json={
+            "expected_revision": 1, "confirmed_by": "test",
+        }), 422, "invalid_input")
+        self.assertEqual(self.request_ok("GET", f"/api/topics/{topic['topic_id']}")["confirmed_versions"], [])
+
+    def test_built_ui_and_assets_share_origin_without_shadowing_api_errors(self):
+        web_root = Path(self.folder.name) / "web"
+        web_root.mkdir()
+        (web_root / "index.html").write_text('<!doctype html><title>Test workbench</title>', encoding="utf-8")
+        (web_root / "app.js").write_text('const marker = "local";', encoding="utf-8")
+        with TestClient(create_app(self.database, frontend=web_root)) as client:
+            self.assertIn("Test workbench", client.get("/").text)
+            self.assertEqual(client.get("/app.js").status_code, 200)
+            self.assertEqual(client.get("/api/health").json()["mode"], "offline")
+            self.assert_error(client.get("/api/missing"), 404, "not_found")
+            self.assert_error(client.post("/api/topics", json={}), 422, "validation_error")
+
     def test_new_question_and_record_extensions_survive_http_without_normalization(self):
         question = "  新的研究问题？\n保留换行与空格。  "
         frame = deepcopy(self.case["input"]["frame"])

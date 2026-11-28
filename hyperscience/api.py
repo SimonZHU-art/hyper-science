@@ -1,6 +1,7 @@
 """Local HTTP interface to research records and offline judgment."""
 
 from contextlib import asynccontextmanager
+import json
 import logging
 import os
 from pathlib import Path as FilePath
@@ -10,6 +11,7 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, Path, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 
 from . import __version__
@@ -42,7 +44,7 @@ def error_response(status: int, code: str, message: str, *, details=None, header
                         content={"error": {"code": code, "message": message, "details": details or []}})
 
 
-def create_app(database: FilePath | str | None = None) -> FastAPI:
+def create_app(database: FilePath | str | None = None, *, frontend: FilePath | str | None = None) -> FastAPI:
     database = FilePath(database if database is not None else os.environ.get("HYPERSCIENCE_DB", "data/hyperscience.sqlite3"))
 
     @asynccontextmanager
@@ -101,6 +103,13 @@ def create_app(database: FilePath | str | None = None) -> FastAPI:
     def health():
         return {"status": "ok", "version": __version__, "mode": "offline"}
 
+    @app.get("/api/examples/baseline")
+    def baseline_example():
+        # Deliver the unchanged synthetic input, never an expected result.
+        # The evaluator does not call this route or branch on its case ID.
+        path = FilePath(__file__).resolve().parents[1] / "fixtures" / "01-baseline.json"
+        return json.loads(path.read_text(encoding="utf-8"))
+
     @app.get("/api/topics", response_model=list[TopicSummary])
     def list_topics(service: Service):
         return service.list_topics()
@@ -145,6 +154,9 @@ def create_app(database: FilePath | str | None = None) -> FastAPI:
     def evaluate_saved(topic_id: str, version: VersionPath, body: SavedEvaluation, service: Service):
         return service.evaluate_saved(topic_id, version, body)
 
+    web_root = FilePath(frontend) if frontend is not None else FilePath(__file__).resolve().parents[1] / "frontend" / "dist"
+    if (web_root / "index.html").is_file():
+        app.mount("/", StaticFiles(directory=web_root, html=True), name="workbench")
     return app
 
 

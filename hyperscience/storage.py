@@ -202,6 +202,8 @@ class ResearchStore:
                 "SELECT COALESCE(MAX(version), 0) + 1 FROM frames WHERE topic_id = ?", (topic_id,)
             ).fetchone()[0]
             frame = json.loads(draft["frame_json"])
+            if not frame["entities"] or not frame["observables"]:
+                raise CaseError("A confirmed research frame needs at least one object and one observable.")
             frame["version"] = version
             for observable, check in zip(frame["observables"], ground_observables(topic["original_question"], frame)):
                 observable["unit"] = check["unit"]
