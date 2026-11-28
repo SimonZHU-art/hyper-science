@@ -29,4 +29,4 @@ Observed checks on macOS, Python 3.12.6 and official Node 24.22.3: 56 Python tes
 
 The app-bundled Node executable on this machine could not load Vite's native binding because of library signing restrictions. A checksum-verified official Node distribution completed the build; no OS security setting was changed. npm reported zero known dependency vulnerabilities at installation. Its default policy skipped the optional `fsevents` install script; the tested build does not depend on that script.
 
-API tests also verify that an empty draft can be saved but not confirmed, the synthetic input endpoint does not create records, and static assets do not shadow API validation or missing-route errors. Existing cases 01, 02, 03 and 07 remain the four verified application acceptance cases.
+API tests also verify that an empty draft can be saved but not confirmed, the synthetic input endpoint does not create records, and static assets do not shadow API validation or missing-route errors. At S05, cases 01, 02, 03 and 07 were the four verified application acceptance cases; subsequent backend coverage is tracked in [progress.md](progress.md).

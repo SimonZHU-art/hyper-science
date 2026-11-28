@@ -1,6 +1,7 @@
 """Compose offline judgment checks without network access or expected answers."""
 
 from .contracts import CaseError, ResearchCase
+from .mechanisms import same_field
 from .judgment import (
     check_conditions, check_mapping, check_source, ground_observables,
     index_records, require_object, require_text,
@@ -36,7 +37,7 @@ def evaluate_case(case: ResearchCase) -> dict:
         return result
     source_id = evidence["source_id"]
     source_field = require_text(sources[source_id].get("field"), f"source {source_id}.field")
-    if evidence["status"] == "reference" or source_field.strip().casefold() == target_field.strip().casefold():
+    if evidence["status"] == "reference" or same_field(source_field, target_field):
         result["status"] = "reference"
         result["reference_source_ids"] = [source_id]
         result["notes"].append("This record remains a reference; it is not retained as a cross-domain mechanism candidate.")

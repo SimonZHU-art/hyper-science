@@ -21,9 +21,9 @@ def evaluate(document):
 
 
 class OfflineEvaluationTests(unittest.TestCase):
-    def test_four_slice_cases_pass_the_unchanged_checker(self):
+    def test_five_slice_cases_pass_the_unchanged_checker(self):
         acceptance = json.loads((ROOT / "fixtures/acceptance.json").read_text())["cases"]
-        for case_id in ("01-baseline", "02-no-unit", "03-unlocated-quote", "07-metadata-only"):
+        for case_id in ("01-baseline", "02-no-unit", "03-unlocated-quote", "04-same-field", "07-metadata-only"):
             with self.subTest(case=case_id):
                 case = ResearchCase.load(ROOT / "fixtures" / f"{case_id}.json")
                 self.assertEqual(errors_for(evaluate_case(case), case_id, acceptance[case_id]), [])

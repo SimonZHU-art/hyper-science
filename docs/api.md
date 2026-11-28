@@ -26,6 +26,15 @@ All routes below start with `/api`. Requests and responses use JSON.
 | `GET /topics/{topic_id}/frames/{version}` | Read that exact immutable historical snapshot |
 | `POST /topics/{topic_id}/sources` | Save a source version; identical content reuses the latest version |
 | `GET /topics/{topic_id}/sources/{source_id}/versions/{version}` | Read an exact source version belonging to the topic |
+| `GET /topics/{topic_id}/sources/{source_id}/versions/{version}/extraction-context` | Allowlisted source-only context, without a target question/frame |
+| `POST /topics/{topic_id}/mechanisms` | Compile manual source annotations into a proposed mechanism version |
+| `GET /topics/{topic_id}/mechanisms` | List current mechanism records, including retired ones |
+| `GET /topics/{topic_id}/mechanisms/{native_id}` | Read the latest mechanism record |
+| `GET /topics/{topic_id}/mechanisms/{native_id}/versions/{version}` | Read an exact immutable mechanism version |
+| `PUT /topics/{topic_id}/mechanisms/{native_id}` | Append a proposed revision against a source version; require expected current version and reason |
+| `POST /topics/{topic_id}/mechanisms/{native_id}/reviews` | Append source-faithfulness verification or retirement with actor and note |
+| `POST /topics/{topic_id}/mechanisms/compare` | Compare two explicitly selected mechanism versions; return review required |
+| `GET /topics/{topic_id}/frames/{version}/mechanisms` | Screen the current mechanism library against a confirmed frame; no ranking or frozen run creation |
 | `POST /evaluations/offline` | Evaluate supplied case data without saving it |
 | `POST /topics/{topic_id}/frames/{version}/evaluate` | Evaluate a proposed native mechanism/mapping against the specified saved frame |
 
@@ -41,6 +50,8 @@ Use the returned topic ID to confirm with `{"expected_revision": 1, "confirmed_b
 An intake draft may start without objects or outcomes. Confirmation requires at least one object and observable; an empty frame returns 422 without creating a confirmed version. When `frontend/dist/index.html` exists at app creation, `/` also serves the built browser workbench. API paths retain their JSON responses and errors.
 
 A saved-frame evaluation accepts only `case_id` (optional), `native` and `draft`. It loads the question, frame and pinned sources itself. `native.source_id` refers to the source's original ID within that topic; the response also supplies persistent source IDs and local versions. The returned `frame_reference`, `source_references` and `evaluation` keep provenance separate from the scientific checks. This operation does not yet save a discovery run, candidate or validation plan.
+
+Mechanism creation takes `source_id`, `source_version`, `actor` and `annotation` (see `examples/native-reserve.annotation.json`). It accepts no target question/frame or client-supplied verification state. Review takes `expected_version`, `action` (`verify` or `retire`), `actor` and `note`; both review and revision append immutable versions. Verification concerns source faithfulness and leaves empirical validity unknown. Updated sources require re-extraction before verification. Comparison takes `left` and `right`, each with `native_id` and `version`; different signature algorithm versions are not treated as equal graphs. [mechanisms.md](mechanisms.md) documents the source limits and current-library screening semantics.
 
 ## Errors and scientific outcomes
 
@@ -59,4 +70,4 @@ Errors have the form `{"error": {"code": "conflict", "message": "...", "details"
 
 Command envelopes reject extra fields; typed research records preserve additional provenance/annotations. Original question text is not trimmed. Domain checks still run after type validation. Validation errors identify the field but omit the full input body; storage errors omit raw SQL and filesystem details. No permissive cross-origin access is enabled; the built UI shares the API origin and Vite development uses a local proxy.
 
-The implementation follows the official [Pydantic strict-validation conventions](https://docs.pydantic.dev/latest/concepts/strict_mode/) and [FastAPI exception-handler interface](https://fastapi.tiangolo.com/tutorial/handling-errors/). Package versions and actual behavior are pinned and tested in this repository; the four fixed-case expectations still come only from the unchanged independent test contract.
+The implementation follows the official [Pydantic strict-validation conventions](https://docs.pydantic.dev/latest/concepts/strict_mode/) and [FastAPI exception-handler interface](https://fastapi.tiangolo.com/tutorial/handling-errors/). Package versions and actual behavior are pinned and tested in this repository; the five implemented fixed-case expectations still come only from the unchanged independent test contract.

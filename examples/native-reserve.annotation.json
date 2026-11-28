@@ -1,0 +1,16 @@
+{
+  "original_problem": "maintenance scheduling during downtime",
+  "locator": "abstract",
+  "quote": "With independent failures, stocking replacement modules near workstations can shorten wait times. Records help explain maintenance scheduling during downtime.",
+  "entities": [
+    {"id": "module", "label": "replacement modules", "role_type": "resource"},
+    {"id": "waiting", "label": "wait times", "role_type": "observable"}
+  ],
+  "relations": [
+    {"id": "shorten", "from": "module", "to": "waiting", "direction": "inhibits", "quote": "With independent failures, stocking replacement modules near workstations can shorten wait times."}
+  ],
+  "prerequisites": [
+    {"key": "independent_failures", "state": "present", "quote": "independent failures"},
+    {"key": "near_workstations", "state": "present", "quote": "near workstations"}
+  ]
+}

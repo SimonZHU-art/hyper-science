@@ -3,7 +3,8 @@
 from pathlib import Path
 
 from .api_models import (
-    DraftUpdate, FrameConfirmation, SavedEvaluation, SourceData,
+    DraftUpdate, FrameConfirmation, MechanismComparison, MechanismCreate,
+    MechanismReview, MechanismRevision, SavedEvaluation, SourceData,
     TopicCreate, TopicImport, record_data,
 )
 from .contracts import ResearchCase
@@ -75,3 +76,39 @@ class ResearchService:
             "source_references": [{key: source[key] for key in ("source_id", "external_id", "version")} for source in saved["sources"]],
             "evaluation": evaluate_case(case),
         }
+
+    def get_extraction_context(self, topic_id: str, source_id: str, version: int) -> dict:
+        with ResearchStore(self.database) as store:
+            return store.get_extraction_context(topic_id, source_id, version)
+
+    def create_mechanism(self, topic_id: str, request: MechanismCreate) -> dict:
+        with ResearchStore(self.database) as store:
+            return store.create_mechanism(topic_id, request.source_id, request.source_version,
+                                          record_data(request.annotation), actor=request.actor)
+
+    def list_mechanisms(self, topic_id: str) -> list[dict]:
+        with ResearchStore(self.database) as store:
+            return store.list_mechanisms(topic_id)
+
+    def get_mechanism(self, topic_id: str, native_id: str, version: int | None = None) -> dict:
+        with ResearchStore(self.database) as store:
+            return store.get_mechanism(topic_id, native_id, version)
+
+    def revise_mechanism(self, topic_id: str, native_id: str, request: MechanismRevision) -> dict:
+        with ResearchStore(self.database) as store:
+            return store.revise_mechanism(topic_id, native_id, request.source_version, record_data(request.annotation),
+                                          expected_version=request.expected_version, actor=request.actor, note=request.note)
+
+    def review_mechanism(self, topic_id: str, native_id: str, request: MechanismReview) -> dict:
+        with ResearchStore(self.database) as store:
+            return store.review_mechanism(topic_id, native_id, expected_version=request.expected_version,
+                                          action=request.action, actor=request.actor, note=request.note)
+
+    def compare_mechanisms(self, topic_id: str, request: MechanismComparison) -> dict:
+        with ResearchStore(self.database) as store:
+            return store.compare_mechanisms(topic_id, request.left.native_id, request.left.version,
+                                           request.right.native_id, request.right.version)
+
+    def screen_mechanisms(self, topic_id: str, frame_version: int) -> dict:
+        with ResearchStore(self.database) as store:
+            return store.screen_mechanisms(topic_id, frame_version)

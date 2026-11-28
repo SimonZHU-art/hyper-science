@@ -16,8 +16,9 @@ from starlette.exceptions import HTTPException
 
 from . import __version__
 from .api_models import (
-    CaseRequest, DraftUpdate, DraftView, ErrorResponse, EvaluationResult,
-    FrameConfirmation, FrameSnapshot, HealthResponse, SavedEvaluation,
+    CaseRequest, DraftUpdate, DraftView, ErrorResponse, EvaluationResult, ExtractionContext,
+    FrameConfirmation, FrameSnapshot, HealthResponse, MechanismComparison, MechanismComparisonResult,
+    MechanismCreate, MechanismRecord, MechanismReview, MechanismRevision, MechanismScreenResult, SavedEvaluation,
     SavedEvaluationResult, SourceData, SourceVersion, TopicCreate,
     TopicImport, TopicSummary, TopicView, record_data,
 )
@@ -149,6 +150,42 @@ def create_app(database: FilePath | str | None = None, *, frontend: FilePath | s
     @app.post("/api/evaluations/offline", response_model=EvaluationResult)
     def evaluate_offline(body: CaseRequest):
         return evaluate_case(ResearchCase.from_dict(record_data(body)))
+
+    @app.get("/api/topics/{topic_id}/sources/{source_id}/versions/{version}/extraction-context", response_model=ExtractionContext)
+    def extraction_context(topic_id: str, source_id: str, version: VersionPath, service: Service):
+        return service.get_extraction_context(topic_id, source_id, version)
+
+    @app.post("/api/topics/{topic_id}/mechanisms", status_code=201, response_model=MechanismRecord)
+    def create_mechanism(topic_id: str, body: MechanismCreate, service: Service):
+        return service.create_mechanism(topic_id, body)
+
+    @app.get("/api/topics/{topic_id}/mechanisms", response_model=list[MechanismRecord])
+    def list_mechanisms(topic_id: str, service: Service):
+        return service.list_mechanisms(topic_id)
+
+    @app.post("/api/topics/{topic_id}/mechanisms/compare", response_model=MechanismComparisonResult)
+    def compare_mechanisms(topic_id: str, body: MechanismComparison, service: Service):
+        return service.compare_mechanisms(topic_id, body)
+
+    @app.get("/api/topics/{topic_id}/mechanisms/{native_id}", response_model=MechanismRecord)
+    def get_mechanism(topic_id: str, native_id: str, service: Service):
+        return service.get_mechanism(topic_id, native_id)
+
+    @app.get("/api/topics/{topic_id}/mechanisms/{native_id}/versions/{version}", response_model=MechanismRecord)
+    def get_mechanism_version(topic_id: str, native_id: str, version: VersionPath, service: Service):
+        return service.get_mechanism(topic_id, native_id, version)
+
+    @app.put("/api/topics/{topic_id}/mechanisms/{native_id}", response_model=MechanismRecord)
+    def revise_mechanism(topic_id: str, native_id: str, body: MechanismRevision, service: Service):
+        return service.revise_mechanism(topic_id, native_id, body)
+
+    @app.post("/api/topics/{topic_id}/mechanisms/{native_id}/reviews", response_model=MechanismRecord)
+    def review_mechanism(topic_id: str, native_id: str, body: MechanismReview, service: Service):
+        return service.review_mechanism(topic_id, native_id, body)
+
+    @app.get("/api/topics/{topic_id}/frames/{version}/mechanisms", response_model=MechanismScreenResult)
+    def screen_mechanisms(topic_id: str, version: VersionPath, service: Service):
+        return service.screen_mechanisms(topic_id, version)
 
     @app.post("/api/topics/{topic_id}/frames/{version}/evaluate", response_model=SavedEvaluationResult)
     def evaluate_saved(topic_id: str, version: VersionPath, body: SavedEvaluation, service: Service):

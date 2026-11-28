@@ -6,7 +6,7 @@ This repository reconstructs the workflow described in the **Hyper Science Stude
 
 ## Current milestone
 
-**P1, evidence, versioned records and a local browser workbench.** The bilingual React interface preserves a question, edits objects/outcomes/conditions, saves drafts, confirms immutable versions and reopens historical frames with their original sources. It exposes source reading scope and exclusion history. SQLite and the local API retain these records across restarts; the CLI and HTTP evaluation routes ground question units, locate quotes and check graph endpoint IDs. Four application-generated cases (01, 02, 03 and 07) pass the unchanged supplied checker. All 12 supplied cases are preserved, but complete application coverage is still in progress. Mechanism discovery, later scientific review and export remain planned. No scientific result is claimed by passing a software fixture.
+**P2 started: native mechanisms, with the P1 browser workbench available.** The bilingual React interface preserves a question, edits objects/outcomes/conditions, confirms versions and reopens historical frames with their original sources. The CLI/API now also compile source-only manual annotations into versioned native mechanism records, support explicit source-faithfulness review/retirement and compare small role-graph signatures. These mechanism operations are not yet exposed in the browser. Five application-generated cases (01, 02, 03, 04 and 07) pass the unchanged supplied checker. Discovery jobs, mapping/validation workspaces and export remain planned. No scientific result is claimed by passing a software fixture or confirming a mechanism interpretation.
 
 Use Python 3.11 or newer; this slice was validated on Python 3.12.6 on macOS. The CLI core still uses the standard library. The API uses the exact package versions in `requirements.txt`; `requirements-dev.txt` adds the supported HTTP test client. Initial installation needs network access; the implemented research operations run locally without literature or model services.
 
@@ -27,6 +27,8 @@ Omit `--output` to print the computed JSON. The baseline stays `needs_evidence`:
 To start a saved topic, run `python3 -m hyperscience topic-create fixtures/01-baseline.json`. This imports an **unconfirmed draft** into `data/hyperscience.sqlite3`. Review it before explicitly confirming it. [docs/persistence.md](docs/persistence.md) explains editing, confirming and reopening exact historical versions. Local databases are excluded from Git and source archives.
 
 The HTTP service listens on `127.0.0.1:8820` by default. [docs/api.md](docs/api.md) lists routes, request examples and error meanings. `/api/health` is a liveness endpoint and `/api/openapi.json` is the machine-readable contract. The service is not deployed to an external host.
+
+[docs/mechanisms.md](docs/mechanisms.md) explains the offline source-only extraction, verification, versioning and retirement commands. The mechanism library keeps the source interpretation separate from a later comparison with a confirmed target frame. Schema 1 databases upgrade transactionally to schema 2 without replacing saved research history. Same-field records remain references; matching graph signatures prompt review and never automatically merge claims.
 
 ## Browser workbench
 

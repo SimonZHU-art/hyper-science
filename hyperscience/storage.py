@@ -9,7 +9,8 @@ import sqlite3
 from uuid import uuid4
 
 from .contracts import CaseError, ResearchCase
-from .judgment import ground_observables, index_records, require_object, require_text
+from .judgment import check_conditions, ground_observables, index_records, require_object, require_text
+from .mechanisms import compare_mechanisms, extract_manual, same_field, source_context
 
 
 class StoreError(ValueError):
@@ -80,8 +81,17 @@ class ResearchStore:
                 if tables:
                     raise StoreError("Refusing to initialize an unrecognized existing database.")
                 self.connection.executescript(Path(__file__).with_name("schema.sql").read_text())
-            elif version != 1:
+                version = 1
+            if version not in (1, 2):
                 raise StoreError(f"Unsupported database schema version {version}; no migration was attempted.")
+            required = {"topics", "frame_drafts", "frames", "sources", "source_versions", "frame_sources"}
+            if version == 2:
+                required.update({"mechanisms", "mechanism_versions"})
+            tables = {row[0] for row in self.connection.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+            if not required.issubset(tables):
+                raise StoreError("The database version does not match its required research tables; no changes were made.")
+            if version == 1:
+                self._upgrade_mechanisms()
         except Exception:
             self.connection.close()
             raise
@@ -94,6 +104,24 @@ class ResearchStore:
 
     def close(self):
         self.connection.close()
+
+    def _upgrade_mechanisms(self):
+        # Recheck after taking the lock: another process may already have
+        # migrated this v1 database while this connection was waiting.
+        with self._transaction():
+            version = self.connection.execute("PRAGMA user_version").fetchone()[0]
+            if version == 2:
+                return
+            if version != 1:
+                raise StoreError(f"Unexpected schema version {version} during migration.")
+            statement = ""
+            for line in Path(__file__).with_name("migration_2.sql").read_text().splitlines(keepends=True):
+                statement += line
+                if sqlite3.complete_statement(statement):
+                    self.connection.execute(statement)
+                    statement = ""
+            if statement.strip():
+                raise StoreError("Incomplete migration statement; changes rolled back.")
 
     @contextmanager
     def _transaction(self):
@@ -270,3 +298,133 @@ class ResearchStore:
         return {"source_id": source_id, "external_id": row["external_id"], "version": version,
                 "content_sha256": row["content_sha256"], "source": json.loads(row["payload_json"]),
                 "created_at": row["created_at"]}
+
+    def get_extraction_context(self, topic_id: str, source_id: str, version: int) -> dict:
+        return source_context(self.get_source(topic_id, source_id, version))
+
+    def create_mechanism(self, topic_id: str, source_id: str, source_version: int, annotation: dict, *, actor: str) -> dict:
+        require_text(actor, "actor")
+        with self._transaction():
+            source = self.get_source(topic_id, source_id, source_version)
+            payload = extract_manual(source, annotation)
+            native_id = "native_" + uuid4().hex
+            self.connection.execute("INSERT INTO mechanisms VALUES (?, ?, ?, ?)", (native_id, topic_id, source_id, _now()))
+            self._append_mechanism(native_id, 1, source, payload, "proposed", "extract", actor, "Manual source-only annotation")
+        return self.get_mechanism(topic_id, native_id, 1)
+
+    def _append_mechanism(self, native_id, version, source, payload, state, action, actor, note):
+        payload["native"].update(id=native_id, version=version)
+        text = _json(payload)
+        self.connection.execute("INSERT INTO mechanism_versions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                                (native_id, version, source["source_id"], source["version"], state, action, text,
+                                 hashlib.sha256(text.encode("utf-8")).hexdigest(), actor, note, _now()))
+
+    def get_mechanism(self, topic_id: str, native_id: str, version: int | None = None) -> dict:
+        if version is not None and (type(version) is not int or version < 1):
+            raise CaseError("Mechanism version must be a positive integer.")
+        row = self.connection.execute(
+            "SELECT v.* FROM mechanism_versions v JOIN mechanisms m USING (native_id) "
+            "WHERE m.topic_id = ? AND v.native_id = ? AND (? IS NULL OR v.version = ?) ORDER BY v.version DESC LIMIT 1",
+            (topic_id, native_id, version, version),
+        ).fetchone()
+        if row is None:
+            raise NotFound("Mechanism version does not exist in this topic.")
+        source = self.get_source(topic_id, row["source_id"], row["source_version"])
+        return {"topic_id": topic_id, "native_id": native_id, "version": row["version"],
+                "state": row["state"], "action": row["action"], "actor": row["actor"], "note": row["note"],
+                "created_at": row["created_at"], "content_sha256": row["content_sha256"],
+                "source_reference": {**{key: source[key] for key in ("source_id", "external_id", "version", "content_sha256")},
+                                     **{key: source["source"].get(key) for key in ("title", "field", "reading_scope", "nature")}},
+                **json.loads(row["payload_json"])}
+
+    def list_mechanisms(self, topic_id: str) -> list[dict]:
+        self._topic(topic_id)
+        identifiers = self.connection.execute("SELECT native_id FROM mechanisms WHERE topic_id = ? ORDER BY created_at, native_id", (topic_id,))
+        return [self.get_mechanism(topic_id, row["native_id"]) for row in identifiers]
+
+    def _require_mechanism_version(self, topic_id, native_id, expected_version):
+        if type(expected_version) is not int or expected_version < 1:
+            raise CaseError("expected_version must be a positive integer.")
+        latest = self.get_mechanism(topic_id, native_id)
+        if latest["version"] != expected_version:
+            raise Conflict(f"Mechanism changed to version {latest['version']}; reload before editing or reviewing.")
+        return latest
+
+    def revise_mechanism(self, topic_id: str, native_id: str, source_version: int, annotation: dict, *, expected_version: int, actor: str, note: str) -> dict:
+        require_text(actor, "actor")
+        require_text(note, "revision note")
+        with self._transaction():
+            latest = self._require_mechanism_version(topic_id, native_id, expected_version)
+            source = self.get_source(topic_id, latest["source_reference"]["source_id"], source_version)
+            payload = extract_manual(source, annotation)
+            self._append_mechanism(native_id, expected_version + 1, source, payload, "proposed", "revise", actor, note)
+        return self.get_mechanism(topic_id, native_id, expected_version + 1)
+
+    def review_mechanism(self, topic_id: str, native_id: str, *, expected_version: int, action: str, actor: str, note: str) -> dict:
+        require_text(actor, "review actor")
+        require_text(note, "review note")
+        if action not in ("verify", "retire"):
+            raise CaseError("A review action must be verify or retire.")
+        with self._transaction():
+            latest = self._require_mechanism_version(topic_id, native_id, expected_version)
+            if latest["state"] == "retired" or (action == "verify" and latest["state"] != "proposed"):
+                raise Conflict("This review transition is unavailable; make an explicit new revision to reopen review.")
+            ref = latest["source_reference"]
+            source = self.get_source(topic_id, ref["source_id"], ref["version"])
+            if action == "verify":
+                current = next(s for s in self._current_source_refs(topic_id) if s["source_id"] == ref["source_id"])
+                if current["version"] != ref["version"] or source["source"].get("excluded", False):
+                    raise Conflict("The source changed or was excluded; re-extract from the current source before verification.")
+            payload = {key: latest[key] for key in ("native", "signatures", "extraction", "checks")}
+            if action == "verify":
+                payload["checks"]["source_faithfulness"] = "verified_by_reviewer"
+            self._append_mechanism(native_id, expected_version + 1, source, payload,
+                                   "verified" if action == "verify" else "retired", action, actor, note)
+        return self.get_mechanism(topic_id, native_id, expected_version + 1)
+
+    def compare_mechanisms(self, topic_id: str, left_id: str, left_version: int, right_id: str, right_version: int) -> dict:
+        return compare_mechanisms(self.get_mechanism(topic_id, left_id, left_version),
+                                  self.get_mechanism(topic_id, right_id, right_version))
+
+    def screen_mechanisms(self, topic_id: str, frame_version: int) -> dict:
+        """Review gates only: no ranking, discovery run, or scientific adoption."""
+        with self._transaction():
+            return self._screen_mechanisms_snapshot(topic_id, frame_version)
+
+    def _screen_mechanisms_snapshot(self, topic_id: str, frame_version: int) -> dict:
+        saved = self.get_frame(topic_id, frame_version)
+        pinned = {s["source_id"]: s for s in saved["sources"]}
+        current = {s["source_id"]: self.get_source(topic_id, s["source_id"], s["version"]) for s in self._current_source_refs(topic_id)}
+        records = []
+        for mechanism in self.list_mechanisms(topic_id):
+            ref = mechanism["source_reference"]
+            source = self.get_source(topic_id, ref["source_id"], ref["version"])
+            conditions = check_conditions(mechanism["native"], saved["frame"])
+            reasons = []
+            if mechanism["state"] == "retired":
+                reasons.append("mechanism_retired")
+            if current[ref["source_id"]]["source"].get("excluded", False):
+                reasons.append("source_excluded")
+            if ref["source_id"] not in pinned or pinned[ref["source_id"]]["version"] != ref["version"]:
+                reasons.append("source_not_pinned_to_frame")
+            if current[ref["source_id"]]["version"] != ref["version"]:
+                reasons.append("source_has_newer_version")
+            relation = "same_field_reference" if same_field(source["source"]["field"], saved["frame"]["target_field"]) else "different_field_label"
+            if reasons:
+                status = "unavailable"
+            elif relation == "same_field_reference":
+                status = "reference"
+                reasons.append("same_field_reference")
+            elif mechanism["state"] != "verified":
+                status = "review_required"
+                reasons.append("source_interpretation_unverified")
+            elif conditions["status"] == "not_met":
+                status = "blocked"
+                reasons.append("known_prerequisite_conflict")
+            else:
+                status = "needs_evidence"
+                reasons.append("target_transfer_not_established")
+            records.append({"mechanism": mechanism, "status": status, "reasons": reasons,
+                            "field_relation": relation, "condition_check": conditions})
+        return {"frame_reference": {"topic_id": topic_id, "frame_id": saved["frame_id"], "version": frame_version},
+                "records": records, "ranked": False, "auto_execute": False}
