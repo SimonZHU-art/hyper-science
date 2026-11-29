@@ -45,7 +45,7 @@ Every save increments the draft revision, while confirmation allocates the next 
 
 Confirmation applies the unit-grounding check to each observable. A proposed unit without adequate original-question support becomes null in the confirmed frame, and `unit_check` records the proposal, evidence and reason. The original editable draft remains available separately.
 
-SQLite transactions write a frame and all its source links together. Foreign keys enforce ownership and valid references; update/delete guards protect confirmed frame and source history. Known schema 1 databases now upgrade transactionally to schema 2 for the [mechanism library](mechanisms.md), preserving existing records and rolling back partial changes on failure. Unknown database schemas are refused. These are local consistency controls, not protection against someone deliberately rewriting the database file.
+SQLite transactions write a frame and all its source links together. Foreign keys enforce ownership and valid references; update/delete guards protect confirmed frame and source history. Known schema 1 databases upgrade to schema 2 for the [mechanism library](mechanisms.md), then schema 2 upgrades to schema 3 for [discovery history](discovery.md). Each migration runs in its own transaction, preserves existing records and rolls back its partial changes on failure. Unknown database schemas are refused. These are local consistency controls, not protection against someone deliberately rewriting the database file.
 
 ## Research meaning and current limits
 

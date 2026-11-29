@@ -1,6 +1,7 @@
 """Compose offline judgment checks without network access or expected answers."""
 
 from .contracts import CaseError, ResearchCase
+from .discovery import replay_retrieval
 from .mechanisms import same_field
 from .judgment import (
     check_conditions, check_mapping, check_source, ground_observables,
@@ -10,7 +11,7 @@ from .judgment import (
 
 def evaluate_case(case: ResearchCase) -> dict:
     payload = case.payload
-    later_workflows = {"retrieval", "prior_work", "prediction", "rounds", "actions", "prior_negative", "new_evidence"}
+    later_workflows = {"prior_work", "prediction", "rounds", "actions", "prior_negative", "new_evidence"}
     unsupported = sorted(later_workflows.intersection(payload))
     if unsupported:
         raise CaseError("This slice does not evaluate these workflow sections yet: " + ", ".join(unsupported))
@@ -21,6 +22,9 @@ def evaluate_case(case: ResearchCase) -> dict:
     draft = require_object(payload.get("draft"), "input.draft")
     target_field = require_text(frame.get("target_field"), "frame.target_field")
     sources = index_records(payload.get("sources"), "input.sources")
+    retrieval = replay_retrieval(payload["retrieval"], sources) if "retrieval" in payload else None
+    if retrieval is not None:
+        sources = {source["id"]: source for source in retrieval["sources"]}
     observables = ground_observables(question, frame)
     evidence = check_source(native, sources)
     result = {
@@ -32,6 +36,10 @@ def evaluate_case(case: ResearchCase) -> dict:
         "method_status": "unknown", "empirical_status": "unknown",
     }
     result["notes"].append(evidence["reason"])
+    if retrieval is not None:
+        result.update({key: retrieval[key] for key in
+                       ("catalog_mode", "catalog_version", "provider_attempts", "retrieval_mode", "query_scope")})
+        result["notes"].append("Provider responses were replayed offline; no live retrieval was performed. The local catalog and available fallback remain within the supplied field scope.")
     if evidence["status"] == "rejected":
         result["status"] = "rejected_evidence"
         return result

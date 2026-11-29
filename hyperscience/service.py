@@ -10,6 +10,7 @@ from .api_models import (
 from .contracts import ResearchCase
 from .evaluation import evaluate_case
 from .storage import ResearchStore
+from .discovery_store import DiscoveryStore, advance_run
 
 
 class ResearchService:
@@ -112,3 +113,23 @@ class ResearchService:
     def screen_mechanisms(self, topic_id: str, frame_version: int) -> dict:
         with ResearchStore(self.database) as store:
             return store.screen_mechanisms(topic_id, frame_version)
+
+    def create_discovery(self, topic_id, request):
+        with DiscoveryStore(self.database) as store:
+            return store.create_run(topic_id, record_data(request))
+
+    def list_discovery(self, topic_id):
+        with DiscoveryStore(self.database) as store:
+            return store.list_runs(topic_id)
+
+    def get_discovery(self, topic_id, run_id, revision=None):
+        with DiscoveryStore(self.database) as store:
+            return store.get_run(topic_id, run_id, revision)
+
+    def advance_discovery(self, topic_id, run_id, request):
+        return advance_run(self.database, topic_id, run_id, request.expected_revision)
+
+    def stop_discovery(self, topic_id, run_id, request):
+        with DiscoveryStore(self.database) as store:
+            return store.stop_run(topic_id, run_id, expected_revision=request.expected_revision,
+                                  actor=request.actor, note=request.note, action=request.action)

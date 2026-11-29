@@ -70,4 +70,21 @@ Errors have the form `{"error": {"code": "conflict", "message": "...", "details"
 
 Command envelopes reject extra fields; typed research records preserve additional provenance/annotations. Original question text is not trimmed. Domain checks still run after type validation. Validation errors identify the field but omit the full input body; storage errors omit raw SQL and filesystem details. No permissive cross-origin access is enabled; the built UI shares the API origin and Vite development uses a local proxy.
 
-The implementation follows the official [Pydantic strict-validation conventions](https://docs.pydantic.dev/latest/concepts/strict_mode/) and [FastAPI exception-handler interface](https://fastapi.tiangolo.com/tutorial/handling-errors/). Package versions and actual behavior are pinned and tested in this repository; the five implemented fixed-case expectations still come only from the unchanged independent test contract.
+The implementation follows the official [Pydantic strict-validation conventions](https://docs.pydantic.dev/latest/concepts/strict_mode/) and [FastAPI exception-handler interface](https://fastapi.tiangolo.com/tutorial/handling-errors/). Package versions and actual behavior are pinned and tested in this repository; the six implemented fixed-case expectations still come only from the unchanged independent test contract.
+
+## Discovery routes
+
+These routes also start with `/api`. See [discovery.md](discovery.md) for scope, budget accounting, cooperative cancellation and offline-replay limitations.
+
+| Method and path | Purpose |
+| --- | --- |
+| `POST /topics/{topic_id}/discovery` | Create a queued run from an explicit confirmed frame, consent, query groups, optional budget/catalog/replay and actor |
+| `GET /topics/{topic_id}/discovery` | List saved runs with their frozen requests and current progress |
+| `GET /topics/{topic_id}/discovery/{run_id}` | Read progress, source receipts and batches |
+| `GET /topics/{topic_id}/discovery/{run_id}/revisions/{revision}` | Read the state and available batches at that exact event revision |
+| `POST /topics/{topic_id}/discovery/{run_id}/advance` | Execute at most one batch, with `expected_revision`; a concurrent/stale attempt receives 409 |
+| `POST /topics/{topic_id}/discovery/{run_id}/stop` | Supply `expected_revision`, `actor`, `note` and optional `action` (`cancel` or `fail`) |
+
+Creation returns 201. Advance returns 200 with the resulting run, including a durable `failed` state if a provider-replay batch failed. This status is separate from a scientific finding and from a request/storage error. A cancelled or failed run cannot restart. A client can read the current state after a timeout; it must not blindly repeat an old revision.
+
+The example `examples/discovery-request.json` is a synthetic replay request. `catalog` defaults to the sources pinned to the chosen frame. `replay` may be omitted/null for local keyword search. `allow_external: true` is a recorded permission boundary; this slice still makes no public-provider/model requests. Explicit `false` skips all external replay operations. Command schemas reject Boolean/string revision and budget coercions, unknown command fields, unsupported scopes and unconsented query fields.

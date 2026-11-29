@@ -10,6 +10,7 @@ from .evaluation import evaluate_case
 from .storage import StoreError
 from .storage_cli import STORAGE_COMMANDS, configure_storage_commands, run_storage_command
 from .mechanism_cli import MECHANISM_COMMANDS, configure_mechanism_commands, run_mechanism_command
+from .discovery_cli import DISCOVERY_COMMANDS, configure_discovery_commands, run_discovery_command
 
 
 def main() -> int:
@@ -27,6 +28,7 @@ def main() -> int:
     serve.add_argument("--port", type=int, default=8820)
     configure_storage_commands(commands)
     configure_mechanism_commands(commands)
+    configure_discovery_commands(commands)
     args = parser.parse_args()
     try:
         if args.command == "serve":
@@ -44,6 +46,9 @@ def main() -> int:
             return 0
         if args.command in MECHANISM_COMMANDS:
             print(json.dumps(run_mechanism_command(args), ensure_ascii=False, indent=2))
+            return 0
+        if args.command in DISCOVERY_COMMANDS:
+            print(json.dumps(run_discovery_command(args), ensure_ascii=False, indent=2))
             return 0
         case = ResearchCase.load(args.case)
         if args.command == "solve":

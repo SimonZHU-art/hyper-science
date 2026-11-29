@@ -58,8 +58,8 @@ python3 -m hyperscience mechanism-list TOPIC_ID
 
 All commands accept `--db`. `mechanism-revise` takes an annotation file, source version, expected current version, actor and reason. `mechanism-review --action retire` preserves the old versions. `mechanism-compare` takes two IDs and explicit `--left-version` / `--right-version`. After confirming a frame, `mechanism-screen TOPIC_ID --frame-version 1` checks its current library without ranking.
 
-## Observed verification
+## S06 verification
 
 88 tests cover source-only context, exact/Unicode anchors, malformed annotations, size bounds, ID/order invariance, distinct graph topology, same-name/different-name examples, review/retirement/history, source updates/exclusion, ownership, stale and concurrent writes, schema upgrade/rollback and HTTP command validation. CLI lifecycle tests run in separate Python processes with site packages disabled. A real temporary Uvicorn server also handled extraction, verification, stale-review rejection, same-field references, exclusion, historical reads, retirement and both signature comparisons. It was stopped after the checks.
 
-Five application-generated outputs (01, 02, 03, **04**, 07) pass the unchanged supplied checker through domain and HTTP paths. Case 04 now has explicit application coverage; its conservative same-field guard existed earlier and has been shared with the mechanism library. This is not the complete P2 discovery milestone: budgets, jobs, provider receipts and the injected-429/fallback case 08 are S07 work. Browser mechanism management and model-assisted extraction remain later slices.
+At S06, five application-generated outputs (01, 02, 03, **04**, 07) passed the unchanged supplied checker through domain and HTTP paths. Case 04 added explicit application coverage; its conservative same-field guard existed earlier and has been shared with the mechanism library. S07 now adds [discovery batches](discovery.md), budgets, receipts and case 08. Browser mechanism management and model-assisted extraction remain later slices.

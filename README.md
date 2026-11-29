@@ -6,7 +6,7 @@ This repository reconstructs the workflow described in the **Hyper Science Stude
 
 ## Current milestone
 
-**P2 started: native mechanisms, with the P1 browser workbench available.** The bilingual React interface preserves a question, edits objects/outcomes/conditions, confirms versions and reopens historical frames with their original sources. The CLI/API now also compile source-only manual annotations into versioned native mechanism records, support explicit source-faithfulness review/retirement and compare small role-graph signatures. These mechanism operations are not yet exposed in the browser. Five application-generated cases (01, 02, 03, 04 and 07) pass the unchanged supplied checker. Discovery jobs, mapping/validation workspaces and export remain planned. No scientific result is claimed by passing a software fixture or confirming a mechanism interpretation.
+**P2 offline services: native mechanisms and durable discovery batches, with the P1 browser workbench available.** The bilingual React interface preserves a question, edits objects/outcomes/conditions, confirms versions and reopens historical frames with their original sources. The CLI/API compile source-only manual annotations into versioned mechanisms, support review/retirement and compare small role-graph signatures. Discovery runs now freeze a frame, consent, budget and local catalog, advance one query batch at a time, retain receipts and allow cancellation. Explicitly labelled offline provider-response replay exercises rate-limit fallback; it does not contact public providers. Mechanism and discovery operations are not yet exposed in the browser. Six application-generated cases (01, 02, 03, 04, 07 and 08) pass the unchanged supplied checker. Mapping/validation workspaces, live adapters and export remain planned. No scientific result is claimed by passing a software fixture or confirming a mechanism interpretation.
 
 Use Python 3.11 or newer; this slice was validated on Python 3.12.6 on macOS. The CLI core still uses the standard library. The API uses the exact package versions in `requirements.txt`; `requirements-dev.txt` adds the supported HTTP test client. Initial installation needs network access; the implemented research operations run locally without literature or model services.
 
@@ -29,6 +29,8 @@ To start a saved topic, run `python3 -m hyperscience topic-create fixtures/01-ba
 The HTTP service listens on `127.0.0.1:8820` by default. [docs/api.md](docs/api.md) lists routes, request examples and error meanings. `/api/health` is a liveness endpoint and `/api/openapi.json` is the machine-readable contract. The service is not deployed to an external host.
 
 [docs/mechanisms.md](docs/mechanisms.md) explains the offline source-only extraction, verification, versioning and retirement commands. The mechanism library keeps the source interpretation separate from a later comparison with a confirmed target frame. Schema 1 databases upgrade transactionally to schema 2 without replacing saved research history. Same-field records remain references; matching graph signatures prompt review and never automatically merge claims.
+
+[docs/discovery.md](docs/discovery.md) explains creating, advancing, cancelling and reopening a discovery run. Schema 2 then upgrades to schema 3 for immutable run scope, event history and batch receipts. Runs are driven by explicit CLI/API advance requests, with no hidden background worker. Deep evaluations, priority comparisons and model calls remain unimplemented and their usage stays zero.
 
 ## Browser workbench
 

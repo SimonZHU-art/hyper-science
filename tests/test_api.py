@@ -189,9 +189,9 @@ class ResearchApiTests(unittest.TestCase):
             request = {**self.mapping_request(), field: override}
             self.assert_error(self.client.post(f"/api/topics/{topic_id}/frames/1/evaluate", json=request), 422, "validation_error")
 
-    def test_five_offline_contracts_pass_through_http(self):
+    def test_six_offline_contracts_pass_through_http(self):
         expectations = json.loads((ROOT / "fixtures/acceptance.json").read_text())["cases"]
-        for case_id in ("01-baseline", "02-no-unit", "03-unlocated-quote", "04-same-field", "07-metadata-only"):
+        for case_id in ("01-baseline", "02-no-unit", "03-unlocated-quote", "04-same-field", "07-metadata-only", "08-offline-fallback"):
             with self.subTest(case=case_id):
                 case = json.loads((ROOT / "fixtures" / f"{case_id}.json").read_text())
                 result = self.request_ok("POST", "/api/evaluations/offline", case)

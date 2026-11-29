@@ -24,6 +24,7 @@ from .api_models import (
 )
 from .contracts import CaseError, ResearchCase
 from .evaluation import evaluate_case
+from .discovery_models import DiscoveryAdvance, DiscoveryCreate, DiscoveryRunView, DiscoveryStop
 from .service import ResearchService
 from .storage import Conflict, NotFound, StoreError
 
@@ -190,6 +191,30 @@ def create_app(database: FilePath | str | None = None, *, frontend: FilePath | s
     @app.post("/api/topics/{topic_id}/frames/{version}/evaluate", response_model=SavedEvaluationResult)
     def evaluate_saved(topic_id: str, version: VersionPath, body: SavedEvaluation, service: Service):
         return service.evaluate_saved(topic_id, version, body)
+
+    @app.post("/api/topics/{topic_id}/discovery", status_code=201, response_model=DiscoveryRunView)
+    def create_discovery(topic_id: str, body: DiscoveryCreate, service: Service):
+        return service.create_discovery(topic_id, body)
+
+    @app.get("/api/topics/{topic_id}/discovery", response_model=list[DiscoveryRunView])
+    def list_discovery(topic_id: str, service: Service):
+        return service.list_discovery(topic_id)
+
+    @app.get("/api/topics/{topic_id}/discovery/{run_id}", response_model=DiscoveryRunView)
+    def get_discovery(topic_id: str, run_id: str, service: Service):
+        return service.get_discovery(topic_id, run_id)
+
+    @app.get("/api/topics/{topic_id}/discovery/{run_id}/revisions/{revision}", response_model=DiscoveryRunView)
+    def get_discovery_revision(topic_id: str, run_id: str, revision: VersionPath, service: Service):
+        return service.get_discovery(topic_id, run_id, revision)
+
+    @app.post("/api/topics/{topic_id}/discovery/{run_id}/advance", response_model=DiscoveryRunView)
+    def advance_discovery(topic_id: str, run_id: str, body: DiscoveryAdvance, service: Service):
+        return service.advance_discovery(topic_id, run_id, body)
+
+    @app.post("/api/topics/{topic_id}/discovery/{run_id}/stop", response_model=DiscoveryRunView)
+    def stop_discovery(topic_id: str, run_id: str, body: DiscoveryStop, service: Service):
+        return service.stop_discovery(topic_id, run_id, body)
 
     web_root = FilePath(frontend) if frontend is not None else FilePath(__file__).resolve().parents[1] / "frontend" / "dist"
     if (web_root / "index.html").is_file():

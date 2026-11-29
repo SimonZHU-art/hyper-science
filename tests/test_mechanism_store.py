@@ -176,7 +176,7 @@ class MechanismMigrationTests(unittest.TestCase):
 
     def test_real_v1_records_and_pinned_frames_survive_upgrade(self):
         with ResearchStore(self.path) as upgraded:
-            self.assertEqual(upgraded.connection.execute("PRAGMA user_version").fetchone()[0], 2)
+            self.assertEqual(upgraded.connection.execute("PRAGMA user_version").fetchone()[0], 3)
             self.assertEqual(upgraded.get_topic(self.topic["topic_id"]), self.topic)
             self.assertEqual(upgraded.get_frame(self.topic["topic_id"], 1), self.frame)
             self.assertEqual(upgraded.list_mechanisms(self.topic["topic_id"]), [])
@@ -199,7 +199,7 @@ class MechanismMigrationTests(unittest.TestCase):
             with ResearchStore(self.path) as store:
                 return store.connection.execute("PRAGMA user_version").fetchone()[0]
         with ThreadPoolExecutor() as pool:
-            self.assertEqual(list(pool.map(open_store, range(2))), [2, 2])
+            self.assertEqual(list(pool.map(open_store, range(2))), [3, 3])
 
     def test_unrecognized_database_with_a_known_version_is_not_modified(self):
         path = Path(self.folder.name) / "foreign.db"

@@ -82,16 +82,20 @@ class ResearchStore:
                     raise StoreError("Refusing to initialize an unrecognized existing database.")
                 self.connection.executescript(Path(__file__).with_name("schema.sql").read_text())
                 version = 1
-            if version not in (1, 2):
+            if version not in (1, 2, 3):
                 raise StoreError(f"Unsupported database schema version {version}; no migration was attempted.")
             required = {"topics", "frame_drafts", "frames", "sources", "source_versions", "frame_sources"}
-            if version == 2:
+            if version >= 2:
                 required.update({"mechanisms", "mechanism_versions"})
+            if version >= 3:
+                required.update({"discovery_runs", "discovery_events", "discovery_batches"})
             tables = {row[0] for row in self.connection.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
             if not required.issubset(tables):
                 raise StoreError("The database version does not match its required research tables; no changes were made.")
             if version == 1:
                 self._upgrade_mechanisms()
+            if self.connection.execute("PRAGMA user_version").fetchone()[0] == 2:
+                self._upgrade_discovery()
         except Exception:
             self.connection.close()
             raise
@@ -106,16 +110,22 @@ class ResearchStore:
         self.connection.close()
 
     def _upgrade_mechanisms(self):
+        self._upgrade_schema(1, 2, "migration_2.sql")
+
+    def _upgrade_discovery(self):
+        self._upgrade_schema(2, 3, "migration_3.sql")
+
+    def _upgrade_schema(self, old, new, filename):
         # Recheck after taking the lock: another process may already have
         # migrated this v1 database while this connection was waiting.
         with self._transaction():
             version = self.connection.execute("PRAGMA user_version").fetchone()[0]
-            if version == 2:
+            if new <= version <= 3:
                 return
-            if version != 1:
+            if version != old:
                 raise StoreError(f"Unexpected schema version {version} during migration.")
             statement = ""
-            for line in Path(__file__).with_name("migration_2.sql").read_text().splitlines(keepends=True):
+            for line in Path(__file__).with_name(filename).read_text().splitlines(keepends=True):
                 statement += line
                 if sqlite3.complete_statement(statement):
                     self.connection.execute(statement)
