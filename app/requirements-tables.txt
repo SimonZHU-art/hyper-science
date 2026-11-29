@@ -1,0 +1,5 @@
+# Optional local PDF table drafting and page preview.
+pdfplumber==0.11.9
+pdfminer.six==20251230
+pillow==13.0.0
+pypdfium2==5.15.2

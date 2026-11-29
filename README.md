@@ -6,16 +6,20 @@ This repository is migrating to the complete user-supplied **Hyper-Science-Workb
 
 The earlier S01–S07 work reconstructed the student-guide workflow before the full implementation was available. Its history remains intact. The new M01–M13 sequence integrates the supplied implementation by dependency, verifies each meaningful increment, then removes the superseded tree. The revised deadline is **December 2**, within seven calendar days of the November 26 start, with at most three real commits per Los Angeles day. See [the revised migration plan](docs/development-plan.md).
 
-**M01 integrated:** the reference's `verification/`, `prototype/`, six frozen transfer cases, JSON schema and budget data are present unchanged. Their 31 tests passed with the reference's pinned verification dependencies. The real prototype CLI was exercised through grant, run, duplicate submission, reopen and export. The existing reconstruction's 117 tests still pass. These are separate suites, not the reference's historical full-project test count.
+**M01–M02 integrated:** 56 reference files are present unchanged. The verification/prototype foundation is joined by the first 31 `app/` files: strict question/frame contracts, evidence review, source identity, ID-based mapping and graph checks, catalog fallback, table provenance, numerical checks and optional-component interfaces. All 74 backend lockfile pins match the isolated environment, and all 26 Python modules in M02 import from this checkout. Eleven offline check groups exercised dependency closure and meaningful positive/negative module operations, including quote grounding, stale evidence revisions, missing mapping endpoints, a simulated catalog 429 and a frozen train/holdout comparison. The reference foundation's 31 tests and the reconstruction's 117 tests pass separately. This is not the reference's historical full-application test count.
+
+The M01 prototype CLI was previously exercised through grant, run, duplicate submission, reopen and export. M02 checks used synthetic data, a temporary SQLite adapter and mocked provider replies. No live literature/model calls or optional OCR/embedding inference were performed. The full reference store, API and browser entry points are still pending; importing their supporting modules does not make those end-to-end features available yet.
 
 To exercise the migrated foundation in an isolated environment:
 
 ```sh
 python3 -m venv .venv-prd
-.venv-prd/bin/python -m pip install -r verification/requirements-lock.txt
+.venv-prd/bin/python -m pip install -r app/requirements-lock.txt
 .venv-prd/bin/python -m pytest -q verification prototype
 .venv-prd/bin/python -m prototype.cli --help
 ```
+
+For example, `app.domain.draft_frame` can create a provisional question frame and `app.topic_intake.review_topic` can check whether a suggested structure is grounded in the original question. These remain reviewable proposals; keyword recognition, valid graph IDs or matching dimensions do not establish scientific support.
 
 The full reference backend, browser interface and final source parity are pending later migration slices. The following describes the still-available S07 workbench during this transition; the supplied root README and entry points replace it at final cutover.
 

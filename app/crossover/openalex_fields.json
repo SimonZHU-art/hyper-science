@@ -1,0 +1,217 @@
+{
+  "provider": "OpenAlex",
+  "source_url": "https://api.openalex.org/fields",
+  "license": "CC0-1.0",
+  "version": "openalex-fields-2026-11-20",
+  "fields_sha256": "8c7df47dd6741495e6c1d6032360f572891b619646b4c1032dd26a8ab66e7b7b",
+  "fields": [
+    {
+      "field_id": 11,
+      "name": "Agricultural and Biological Sciences",
+      "domain": {
+        "id": "https://openalex.org/domains/1",
+        "display_name": "Life Sciences"
+      }
+    },
+    {
+      "field_id": 12,
+      "name": "Arts and Humanities",
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "field_id": 13,
+      "name": "Biochemistry, Genetics and Molecular Biology",
+      "domain": {
+        "id": "https://openalex.org/domains/1",
+        "display_name": "Life Sciences"
+      }
+    },
+    {
+      "field_id": 14,
+      "name": "Business, Management and Accounting",
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "field_id": 15,
+      "name": "Chemical Engineering",
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "field_id": 16,
+      "name": "Chemistry",
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "field_id": 17,
+      "name": "Computer Science",
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "field_id": 18,
+      "name": "Decision Sciences",
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "field_id": 19,
+      "name": "Earth and Planetary Sciences",
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "field_id": 20,
+      "name": "Economics, Econometrics and Finance",
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "field_id": 21,
+      "name": "Energy",
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "field_id": 22,
+      "name": "Engineering",
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "field_id": 23,
+      "name": "Environmental Science",
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "field_id": 24,
+      "name": "Immunology and Microbiology",
+      "domain": {
+        "id": "https://openalex.org/domains/1",
+        "display_name": "Life Sciences"
+      }
+    },
+    {
+      "field_id": 25,
+      "name": "Materials Science",
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "field_id": 26,
+      "name": "Mathematics",
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "field_id": 27,
+      "name": "Medicine",
+      "domain": {
+        "id": "https://openalex.org/domains/4",
+        "display_name": "Health Sciences"
+      }
+    },
+    {
+      "field_id": 28,
+      "name": "Neuroscience",
+      "domain": {
+        "id": "https://openalex.org/domains/1",
+        "display_name": "Life Sciences"
+      }
+    },
+    {
+      "field_id": 29,
+      "name": "Nursing",
+      "domain": {
+        "id": "https://openalex.org/domains/4",
+        "display_name": "Health Sciences"
+      }
+    },
+    {
+      "field_id": 30,
+      "name": "Pharmacology, Toxicology and Pharmaceutics",
+      "domain": {
+        "id": "https://openalex.org/domains/1",
+        "display_name": "Life Sciences"
+      }
+    },
+    {
+      "field_id": 31,
+      "name": "Physics and Astronomy",
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "field_id": 32,
+      "name": "Psychology",
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "field_id": 33,
+      "name": "Social Sciences",
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "field_id": 34,
+      "name": "Veterinary",
+      "domain": {
+        "id": "https://openalex.org/domains/4",
+        "display_name": "Health Sciences"
+      }
+    },
+    {
+      "field_id": 35,
+      "name": "Dentistry",
+      "domain": {
+        "id": "https://openalex.org/domains/4",
+        "display_name": "Health Sciences"
+      }
+    },
+    {
+      "field_id": 36,
+      "name": "Health Professions",
+      "domain": {
+        "id": "https://openalex.org/domains/4",
+        "display_name": "Health Sciences"
+      }
+    }
+  ]
+}
