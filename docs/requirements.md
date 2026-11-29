@@ -1,5 +1,7 @@
 # Reconstruction scope and acceptance
 
+**Historical scope through S07.** On November 28 the user supplied the complete `c7bc583` handoff and changed the final target to exact source parity. The [revised plan](development-plan.md) governs the remaining work; this earlier reconstruction record is retained during migration and removed from the final tree because it is not part of that handoff.
+
 The workbench starts with one research question and ends with a saved research decision and a package another person can inspect offline. Its purpose is to explain the evidence and limits of a proposed transfer between disciplines.
 
 The supplied guide and retrospective describe version `0.5.4-prototype`. They contain a specification, synthetic cases, an independent checker, and a starter stub. They do not contain the reference application, its 36-item PRD, UI screenshots, dependency locks, or its reported 210-test suite. Those historical test results do not describe this reconstruction. Exact source and visual replication cannot be verified from the supplied materials.

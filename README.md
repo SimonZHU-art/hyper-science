@@ -2,7 +2,22 @@
 
 A local research workbench for tracing ideas across disciplines, from a research question to evidence, mechanism mappings, validation plans, and independently verifiable research packages.
 
-This repository reconstructs the workflow described in the **Hyper Science Student Guide EN** and **Hyper Science Development Retrospective EN**, reference `0.5.4-prototype` / `17dbc9349485d3eb9c4294e9294b40a425fb1e78`. The reference application's source archive was not supplied. This is a new implementation; visual and source-code equivalence with that application has not been established.
+This repository is migrating to the complete user-supplied **Hyper-Science-Workbench-handoff-c7bc583.zip**, received on November 28, 2026. The final tracked tree will match all 236 files under that archive's `Hyper-Science-Workbench/` root, including file contents. Its archive SHA256 is `c3c7ac278bccb490be1c111ac871f30936c388d692da2cb827ec7805403ced58`.
+
+The earlier S01–S07 work reconstructed the student-guide workflow before the full implementation was available. Its history remains intact. The new M01–M13 sequence integrates the supplied implementation by dependency, verifies each meaningful increment, then removes the superseded tree. The revised deadline is **December 2**, within seven calendar days of the November 26 start, with at most three real commits per Los Angeles day. See [the revised migration plan](docs/development-plan.md).
+
+**M01 integrated:** the reference's `verification/`, `prototype/`, six frozen transfer cases, JSON schema and budget data are present unchanged. Their 31 tests passed with the reference's pinned verification dependencies. The real prototype CLI was exercised through grant, run, duplicate submission, reopen and export. The existing reconstruction's 117 tests still pass. These are separate suites, not the reference's historical full-project test count.
+
+To exercise the migrated foundation in an isolated environment:
+
+```sh
+python3 -m venv .venv-prd
+.venv-prd/bin/python -m pip install -r verification/requirements-lock.txt
+.venv-prd/bin/python -m pytest -q verification prototype
+.venv-prd/bin/python -m prototype.cli --help
+```
+
+The full reference backend, browser interface and final source parity are pending later migration slices. The following describes the still-available S07 workbench during this transition; the supplied root README and entry points replace it at final cutover.
 
 ## Current milestone
 

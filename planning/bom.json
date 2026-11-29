@@ -1,0 +1,3256 @@
+{
+  "plan_version": "plan-0.3.0-draft",
+  "currency": "CNY",
+  "scenario": "软件/计算试点外采等价情景；原型与M4均不开展实物研究或资金托管",
+  "caps": {
+    "cash": null,
+    "owner_hours": null,
+    "team_hours": null,
+    "tokens": null,
+    "relationship_uses": null
+  },
+  "pricing_status": "assumed_not_quoted",
+  "physical_experiments": "excluded_requires_new_costed_scope",
+  "milestone_totals_team_hours": {
+    "M0": {
+      "low": 160,
+      "base": 200,
+      "high": 240
+    },
+    "M1": {
+      "low": 280,
+      "base": 340,
+      "high": 400
+    },
+    "M2": {
+      "low": 400,
+      "base": 520,
+      "high": 640
+    },
+    "M3": {
+      "low": 600,
+      "base": 780,
+      "high": 960
+    },
+    "M4": {
+      "low": 800,
+      "base": 1120,
+      "high": 1440
+    }
+  },
+  "milestone_lines": {
+    "M0": [
+      "M0-TRIAL-INF",
+      "M0-POC-INF",
+      "M0-INFRA",
+      "M0-TOOLS",
+      "M0-BUILD",
+      "M0-QA",
+      "M0-COORD",
+      "M0-EXPORT",
+      "M0-EQUIP",
+      "M0-PAY"
+    ],
+    "M1": [
+      "M1-SMOKE-INF",
+      "M1-REWORK-INF",
+      "M1-INFRA",
+      "M1-TOOLS",
+      "M1-BUILD",
+      "M1-QA",
+      "M1-COORD",
+      "M1-EXPORT",
+      "M1-EQUIP",
+      "M1-PAY"
+    ],
+    "M2": [
+      "M2-TRIAL-INF",
+      "M2-ABLATION-INF",
+      "M2-REGRESSION-INF",
+      "M2-INFRA",
+      "M2-TOOLS",
+      "M2-BUILD",
+      "M2-QA",
+      "M2-COORD",
+      "M2-EXPORT",
+      "M2-EQUIP",
+      "M2-PAY"
+    ],
+    "M3": [
+      "M3-COLLAB-INF",
+      "M3-REWORK-INF",
+      "M3-INFRA",
+      "M3-TOOLS",
+      "M3-BUILD",
+      "M3-QA",
+      "M3-COORD",
+      "M3-EXPORT",
+      "M3-EQUIP",
+      "M3-PAY"
+    ],
+    "M4": [
+      "M4-TARGET-INF",
+      "M4-REWORK-INF",
+      "M4-INFRA",
+      "M4-TOOLS",
+      "M4-BUILD",
+      "M4-QA",
+      "M4-COORD",
+      "M4-EXPORT",
+      "M4-EQUIP",
+      "M4-PAY"
+    ]
+  },
+  "rows": [
+    {
+      "id": "M0-TRIAL-INF",
+      "category": "inference",
+      "phase": "validation",
+      "milestone_id": "M0",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "完整研究迁移包（已含单包失败/重试假设）",
+      "quantity": {
+        "low": 30,
+        "base": 30,
+        "high": 30
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "M0 TRIAL单独归属；主比较M0=10×3，M2=30×3×2；每份输入/输出单价假设20/80元每百万token；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M0-POC-INF",
+      "category": "inference",
+      "phase": "validation",
+      "milestone_id": "M0",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "完整研究迁移包（已含单包失败/重试假设）",
+      "quantity": {
+        "low": 10,
+        "base": 10,
+        "high": 10
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "M0 POC单独归属；主比较M0=10×3，M2=30×3×2；每份输入/输出单价假设20/80元每百万token；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M0-INFRA",
+      "category": "infrastructure",
+      "phase": "validation",
+      "milestone_id": "M0",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "实例月（一次性里程碑窗口）",
+      "quantity": {
+        "low": 0.5,
+        "base": 0.5,
+        "high": 0.5
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 500,
+          "base": 1000,
+          "high": 2000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "按阶段实例月计；不重复计入其他阶段；运营月另算；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M0-TOOLS",
+      "category": "tool_licenses",
+      "phase": "validation",
+      "milestone_id": "M0",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段工具/资料获取预留",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 200,
+          "high": 1000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "可合法使用的资料/额外工具情景；未取得的账号和数据仍是依赖未知，不因预留获权；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M0-BUILD",
+      "category": "human_delivery",
+      "phase": "validation",
+      "milestone_id": "M0",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 15000.0,
+          "base": 28125.0,
+          "high": 45000.0
+        },
+        "owner_hours": {
+          "low": 4,
+          "base": 6,
+          "high": 8
+        },
+        "team_hours": {
+          "low": 120.0,
+          "base": 150.0,
+          "high": 180.0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的75%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M0-QA",
+      "category": "support_rework",
+      "phase": "validation",
+      "milestone_id": "M0",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 3000.0,
+          "base": 5625.0,
+          "high": 9000.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 24.0,
+          "base": 30.0,
+          "high": 36.0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的15%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M0-COORD",
+      "category": "acquisition",
+      "phase": "validation",
+      "milestone_id": "M0",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1200.0,
+          "base": 2250.0,
+          "high": 3600.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 9.6,
+          "base": 12.0,
+          "high": 14.4
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 5,
+          "base": 7,
+          "high": 10
+        }
+      },
+      "reason": "团队阶段总工时的6%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M0-EXPORT",
+      "category": "shutdown_migration",
+      "phase": "validation",
+      "milestone_id": "M0",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 800.0,
+          "base": 1500.0,
+          "high": 2400.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 6.4,
+          "base": 8.0,
+          "high": 9.6
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的4%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M0-EQUIP",
+      "category": "materials_equipment",
+      "phase": "validation",
+      "milestone_id": "M0",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "共享开发设备摊销月",
+      "quantity": {
+        "low": 1.0,
+        "base": 1.0,
+        "high": 1.0
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 300
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "两台开发设备按使用月折算；当前情景只做软件/计算，不含实物研究和GPU专项；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M0-PAY",
+      "category": "tax_payment",
+      "phase": "validation",
+      "milestone_id": "M0",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段支付/交易附加预留",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 500
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "含税情景价之外的交易附加占位，不是税率判断；真实发票/结算条件后重估；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M1-SMOKE-INF",
+      "category": "inference",
+      "phase": "development",
+      "milestone_id": "M1",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "完整研究迁移包（已含单包失败/重试假设）",
+      "quantity": {
+        "low": 20,
+        "base": 20,
+        "high": 20
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "M1 SMOKE单独归属；主比较M0=10×3，M2=30×3×2；每份输入/输出单价假设20/80元每百万token；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M1-REWORK-INF",
+      "category": "inference",
+      "phase": "development",
+      "milestone_id": "M1",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "完整研究迁移包（已含单包失败/重试假设）",
+      "quantity": {
+        "low": 10,
+        "base": 10,
+        "high": 10
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "M1 REWORK单独归属；主比较M0=10×3，M2=30×3×2；每份输入/输出单价假设20/80元每百万token；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M1-INFRA",
+      "category": "infrastructure",
+      "phase": "development",
+      "milestone_id": "M1",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "实例月（一次性里程碑窗口）",
+      "quantity": {
+        "low": 0.75,
+        "base": 0.875,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 500,
+          "base": 1000,
+          "high": 2000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "按阶段实例月计；不重复计入其他阶段；运营月另算；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M1-TOOLS",
+      "category": "tool_licenses",
+      "phase": "development",
+      "milestone_id": "M1",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段工具/资料获取预留",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 200,
+          "high": 1000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "可合法使用的资料/额外工具情景；未取得的账号和数据仍是依赖未知，不因预留获权；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M1-BUILD",
+      "category": "human_delivery",
+      "phase": "development",
+      "milestone_id": "M1",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 26250.0,
+          "base": 47812.5,
+          "high": 75000.0
+        },
+        "owner_hours": {
+          "low": 4,
+          "base": 8,
+          "high": 12
+        },
+        "team_hours": {
+          "low": 210.0,
+          "base": 255.0,
+          "high": 300.0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的75%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M1-QA",
+      "category": "support_rework",
+      "phase": "development",
+      "milestone_id": "M1",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 5250.0,
+          "base": 9562.5,
+          "high": 15000.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 42.0,
+          "base": 51.0,
+          "high": 60.0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的15%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M1-COORD",
+      "category": "acquisition",
+      "phase": "development",
+      "milestone_id": "M1",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 2100.0,
+          "base": 3825.0,
+          "high": 6000.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 16.8,
+          "base": 20.4,
+          "high": 24.0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 2,
+          "base": 4,
+          "high": 8
+        }
+      },
+      "reason": "团队阶段总工时的6%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M1-EXPORT",
+      "category": "shutdown_migration",
+      "phase": "development",
+      "milestone_id": "M1",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1400.0,
+          "base": 2550.0,
+          "high": 4000.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 11.2,
+          "base": 13.6,
+          "high": 16.0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的4%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M1-EQUIP",
+      "category": "materials_equipment",
+      "phase": "development",
+      "milestone_id": "M1",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "共享开发设备摊销月",
+      "quantity": {
+        "low": 1.5,
+        "base": 1.75,
+        "high": 2.0
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 300
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "两台开发设备按使用月折算；当前情景只做软件/计算，不含实物研究和GPU专项；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M1-PAY",
+      "category": "tax_payment",
+      "phase": "development",
+      "milestone_id": "M1",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段支付/交易附加预留",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 500
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "含税情景价之外的交易附加占位，不是税率判断；真实发票/结算条件后重估；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M2-TRIAL-INF",
+      "category": "inference",
+      "phase": "development",
+      "milestone_id": "M2",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "完整研究迁移包（已含单包失败/重试假设）",
+      "quantity": {
+        "low": 180,
+        "base": 180,
+        "high": 180
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "M2 TRIAL单独归属；主比较M0=10×3，M2=30×3×2；每份输入/输出单价假设20/80元每百万token；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M2-ABLATION-INF",
+      "category": "inference",
+      "phase": "development",
+      "milestone_id": "M2",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "完整研究迁移包（已含单包失败/重试假设）",
+      "quantity": {
+        "low": 30,
+        "base": 30,
+        "high": 30
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "M2 ABLATION单独归属；主比较M0=10×3，M2=30×3×2；每份输入/输出单价假设20/80元每百万token；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M2-REGRESSION-INF",
+      "category": "inference",
+      "phase": "development",
+      "milestone_id": "M2",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "完整研究迁移包（已含单包失败/重试假设）",
+      "quantity": {
+        "low": 20,
+        "base": 20,
+        "high": 20
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "M2 REGRESSION单独归属；主比较M0=10×3，M2=30×3×2；每份输入/输出单价假设20/80元每百万token；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M2-INFRA",
+      "category": "infrastructure",
+      "phase": "development",
+      "milestone_id": "M2",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "实例月（一次性里程碑窗口）",
+      "quantity": {
+        "low": 1,
+        "base": 1.25,
+        "high": 1.5
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 500,
+          "base": 1000,
+          "high": 2000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "按阶段实例月计；不重复计入其他阶段；运营月另算；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M2-TOOLS",
+      "category": "tool_licenses",
+      "phase": "development",
+      "milestone_id": "M2",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段工具/资料获取预留",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 200,
+          "high": 1000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "可合法使用的资料/额外工具情景；未取得的账号和数据仍是依赖未知，不因预留获权；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M2-BUILD",
+      "category": "human_delivery",
+      "phase": "development",
+      "milestone_id": "M2",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 37500.0,
+          "base": 73125.0,
+          "high": 120000.0
+        },
+        "owner_hours": {
+          "low": 4,
+          "base": 8,
+          "high": 12
+        },
+        "team_hours": {
+          "low": 300.0,
+          "base": 390.0,
+          "high": 480.0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的75%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M2-QA",
+      "category": "support_rework",
+      "phase": "development",
+      "milestone_id": "M2",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 7500.0,
+          "base": 14625.0,
+          "high": 24000.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 60.0,
+          "base": 78.0,
+          "high": 96.0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的15%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M2-COORD",
+      "category": "acquisition",
+      "phase": "development",
+      "milestone_id": "M2",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 3000.0,
+          "base": 5850.0,
+          "high": 9600.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 24.0,
+          "base": 31.2,
+          "high": 38.4
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 2,
+          "base": 4,
+          "high": 8
+        }
+      },
+      "reason": "团队阶段总工时的6%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M2-EXPORT",
+      "category": "shutdown_migration",
+      "phase": "development",
+      "milestone_id": "M2",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 2000.0,
+          "base": 3900.0,
+          "high": 6400.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 16.0,
+          "base": 20.8,
+          "high": 25.6
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的4%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M2-EQUIP",
+      "category": "materials_equipment",
+      "phase": "development",
+      "milestone_id": "M2",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "共享开发设备摊销月",
+      "quantity": {
+        "low": 2.0,
+        "base": 2.5,
+        "high": 3.0
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 300
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "两台开发设备按使用月折算；当前情景只做软件/计算，不含实物研究和GPU专项；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M2-PAY",
+      "category": "tax_payment",
+      "phase": "development",
+      "milestone_id": "M2",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段支付/交易附加预留",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 500
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "含税情景价之外的交易附加占位，不是税率判断；真实发票/结算条件后重估；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M3-COLLAB-INF",
+      "category": "inference",
+      "phase": "development",
+      "milestone_id": "M3",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "完整研究迁移包（已含单包失败/重试假设）",
+      "quantity": {
+        "low": 60,
+        "base": 60,
+        "high": 60
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "M3 COLLAB单独归属；主比较M0=10×3，M2=30×3×2；每份输入/输出单价假设20/80元每百万token；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M3-REWORK-INF",
+      "category": "inference",
+      "phase": "development",
+      "milestone_id": "M3",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "完整研究迁移包（已含单包失败/重试假设）",
+      "quantity": {
+        "low": 10,
+        "base": 10,
+        "high": 10
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "M3 REWORK单独归属；主比较M0=10×3，M2=30×3×2；每份输入/输出单价假设20/80元每百万token；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M3-INFRA",
+      "category": "infrastructure",
+      "phase": "development",
+      "milestone_id": "M3",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "实例月（一次性里程碑窗口）",
+      "quantity": {
+        "low": 1.5,
+        "base": 1.75,
+        "high": 2
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 500,
+          "base": 1000,
+          "high": 2000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "按阶段实例月计；不重复计入其他阶段；运营月另算；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M3-TOOLS",
+      "category": "tool_licenses",
+      "phase": "development",
+      "milestone_id": "M3",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段工具/资料获取预留",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 200,
+          "high": 1000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "可合法使用的资料/额外工具情景；未取得的账号和数据仍是依赖未知，不因预留获权；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M3-BUILD",
+      "category": "human_delivery",
+      "phase": "development",
+      "milestone_id": "M3",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 56250.0,
+          "base": 109687.5,
+          "high": 180000.0
+        },
+        "owner_hours": {
+          "low": 4,
+          "base": 8,
+          "high": 12
+        },
+        "team_hours": {
+          "low": 450.0,
+          "base": 585.0,
+          "high": 720.0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的75%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M3-QA",
+      "category": "support_rework",
+      "phase": "development",
+      "milestone_id": "M3",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 11250.0,
+          "base": 21937.5,
+          "high": 36000.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 90.0,
+          "base": 117.0,
+          "high": 144.0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的15%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M3-COORD",
+      "category": "acquisition",
+      "phase": "development",
+      "milestone_id": "M3",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 4500.0,
+          "base": 8775.0,
+          "high": 14400.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 36.0,
+          "base": 46.8,
+          "high": 57.6
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 2,
+          "base": 4,
+          "high": 8
+        }
+      },
+      "reason": "团队阶段总工时的6%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M3-EXPORT",
+      "category": "shutdown_migration",
+      "phase": "development",
+      "milestone_id": "M3",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 3000.0,
+          "base": 5850.0,
+          "high": 9600.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 24.0,
+          "base": 31.2,
+          "high": 38.4
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的4%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M3-EQUIP",
+      "category": "materials_equipment",
+      "phase": "development",
+      "milestone_id": "M3",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "共享开发设备摊销月",
+      "quantity": {
+        "low": 3.0,
+        "base": 3.5,
+        "high": 4.0
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 300
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "两台开发设备按使用月折算；当前情景只做软件/计算，不含实物研究和GPU专项；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M3-PAY",
+      "category": "tax_payment",
+      "phase": "development",
+      "milestone_id": "M3",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段支付/交易附加预留",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 500
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "含税情景价之外的交易附加占位，不是税率判断；真实发票/结算条件后重估；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M4-TARGET-INF",
+      "category": "inference",
+      "phase": "development",
+      "milestone_id": "M4",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "完整研究迁移包（已含单包失败/重试假设）",
+      "quantity": {
+        "low": 80,
+        "base": 80,
+        "high": 80
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "M4 TARGET单独归属；主比较M0=10×3，M2=30×3×2；每份输入/输出单价假设20/80元每百万token；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M4-REWORK-INF",
+      "category": "inference",
+      "phase": "development",
+      "milestone_id": "M4",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "完整研究迁移包（已含单包失败/重试假设）",
+      "quantity": {
+        "low": 20,
+        "base": 20,
+        "high": 20
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "M4 REWORK单独归属；主比较M0=10×3，M2=30×3×2；每份输入/输出单价假设20/80元每百万token；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M4-INFRA",
+      "category": "infrastructure",
+      "phase": "development",
+      "milestone_id": "M4",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "实例月（一次性里程碑窗口）",
+      "quantity": {
+        "low": 2,
+        "base": 2.5,
+        "high": 3
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 500,
+          "base": 1000,
+          "high": 2000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "按阶段实例月计；不重复计入其他阶段；运营月另算；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M4-TOOLS",
+      "category": "tool_licenses",
+      "phase": "development",
+      "milestone_id": "M4",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段工具/资料获取预留",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 200,
+          "high": 1000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "可合法使用的资料/额外工具情景；未取得的账号和数据仍是依赖未知，不因预留获权；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M4-BUILD",
+      "category": "human_delivery",
+      "phase": "development",
+      "milestone_id": "M4",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 75000.0,
+          "base": 157500.0,
+          "high": 270000.0
+        },
+        "owner_hours": {
+          "low": 4,
+          "base": 8,
+          "high": 12
+        },
+        "team_hours": {
+          "low": 600.0,
+          "base": 840.0,
+          "high": 1080.0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的75%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M4-QA",
+      "category": "support_rework",
+      "phase": "development",
+      "milestone_id": "M4",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 15000.0,
+          "base": 31500.0,
+          "high": 54000.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 120.0,
+          "base": 168.0,
+          "high": 216.0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的15%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M4-COORD",
+      "category": "acquisition",
+      "phase": "development",
+      "milestone_id": "M4",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 6000.0,
+          "base": 12600.0,
+          "high": 21600.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 48.0,
+          "base": 67.2,
+          "high": 86.4
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 2,
+          "base": 4,
+          "high": 8
+        }
+      },
+      "reason": "团队阶段总工时的6%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M4-EXPORT",
+      "category": "shutdown_migration",
+      "phase": "development",
+      "milestone_id": "M4",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段该类人工投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 4000.0,
+          "base": 8400.0,
+          "high": 14400.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 32.0,
+          "base": 44.8,
+          "high": 57.6
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "团队阶段总工时的4%，四个人工类别之和等于原阶段总量；本人小时另列，关系数仅拟需次数；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M4-EQUIP",
+      "category": "materials_equipment",
+      "phase": "development",
+      "milestone_id": "M4",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "共享开发设备摊销月",
+      "quantity": {
+        "low": 4.0,
+        "base": 5.0,
+        "high": 6.0
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 300
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "两台开发设备按使用月折算；当前情景只做软件/计算，不含实物研究和GPU专项；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "M4-PAY",
+      "category": "tax_payment",
+      "phase": "development",
+      "milestone_id": "M4",
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "阶段支付/交易附加预留",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 500
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "含税情景价之外的交易附加占位，不是税率判断；真实发票/结算条件后重估；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "O-RESEARCH-INF",
+      "category": "inference",
+      "phase": "operation",
+      "milestone_id": null,
+      "basis": "monthly",
+      "status": "estimated",
+      "unit": "每运营月完整研究包",
+      "quantity": {
+        "low": 30,
+        "base": 100,
+        "high": 300
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "每月任务数；库编辑推理与研究推理分行，避免漏计或当作实际销量；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "O-CURATION-INF",
+      "category": "inference",
+      "phase": "operation",
+      "milestone_id": null,
+      "basis": "monthly",
+      "status": "estimated",
+      "unit": "每运营月完整研究包",
+      "quantity": {
+        "low": 10,
+        "base": 20,
+        "high": 40
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "每月任务数；库编辑推理与研究推理分行，避免漏计或当作实际销量；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "O-INFRA",
+      "category": "infrastructure",
+      "phase": "operation",
+      "milestone_id": null,
+      "basis": "monthly",
+      "status": "estimated",
+      "unit": "每运营月实例",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 500,
+          "base": 1000,
+          "high": 2000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "服务器/备份情景；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "O-TOOLS",
+      "category": "tool_licenses",
+      "phase": "operation",
+      "milestone_id": null,
+      "basis": "monthly",
+      "status": "estimated",
+      "unit": "每运营月工具/合法资料",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 200,
+          "high": 1000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "资料与工具情景；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "O-EDIT",
+      "category": "human_delivery",
+      "phase": "operation",
+      "milestone_id": null,
+      "basis": "monthly",
+      "status": "estimated",
+      "unit": "每运营月该类人工",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1500.0,
+          "base": 4500.0,
+          "high": 9000.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 12,
+          "base": 24,
+          "high": 36
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "四类之和20/40/60团队小时；包含持续编辑和恢复演练；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "O-SUPPORT",
+      "category": "support_rework",
+      "phase": "operation",
+      "milestone_id": null,
+      "basis": "monthly",
+      "status": "estimated",
+      "unit": "每运营月该类人工",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 500.0,
+          "base": 1500.0,
+          "high": 3000.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 4,
+          "base": 8,
+          "high": 12
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "四类之和20/40/60团队小时；包含持续编辑和恢复演练；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "O-COORD",
+      "category": "acquisition",
+      "phase": "operation",
+      "milestone_id": null,
+      "basis": "monthly",
+      "status": "estimated",
+      "unit": "每运营月该类人工",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 250.0,
+          "base": 750.0,
+          "high": 1500.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 2,
+          "base": 4,
+          "high": 6
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 1,
+          "base": 2,
+          "high": 4
+        }
+      },
+      "reason": "四类之和20/40/60团队小时；包含持续编辑和恢复演练；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "O-DRILL",
+      "category": "shutdown_migration",
+      "phase": "operation",
+      "milestone_id": null,
+      "basis": "monthly",
+      "status": "estimated",
+      "unit": "每运营月该类人工",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 250.0,
+          "base": 750.0,
+          "high": 1500.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 2,
+          "base": 4,
+          "high": 6
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "四类之和20/40/60团队小时；包含持续编辑和恢复演练；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "O-EQUIP",
+      "category": "materials_equipment",
+      "phase": "operation",
+      "milestone_id": null,
+      "basis": "monthly",
+      "status": "estimated",
+      "unit": "每运营月设备折算",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 300
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "计算试点设备折算；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "O-PAY",
+      "category": "tax_payment",
+      "phase": "operation",
+      "milestone_id": null,
+      "basis": "monthly",
+      "status": "estimated",
+      "unit": "每运营月支付附加预留",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 500
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "交易附加占位，实际商业收费条件需单列校准；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "X-INF",
+      "category": "inference",
+      "phase": "exit",
+      "milestone_id": null,
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "退出转换任务",
+      "quantity": {
+        "low": 2,
+        "base": 5,
+        "high": 10
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 1.84,
+          "base": 5.2,
+          "high": 14.8
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 68000,
+          "base": 200000,
+          "high": 560000
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "仅获准的资料转换；不发明结论；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "X-INFRA",
+      "category": "infrastructure",
+      "phase": "exit",
+      "milestone_id": null,
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "退出存储保留月",
+      "quantity": {
+        "low": 0.25,
+        "base": 0.5,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 500,
+          "base": 1000,
+          "high": 2000
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "迁移保留窗口；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "X-TOOLS",
+      "category": "tool_licenses",
+      "phase": "exit",
+      "milestone_id": null,
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "退出工具",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 500
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "临时转换工具预留；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "X-HUMAN_DELIVERY",
+      "category": "human_delivery",
+      "phase": "exit",
+      "milestone_id": null,
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "退出不适用投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "本计算试点无新设备和额外常规交付；交接人工在X-MIGRATE、返工在X-REWORK计，故本行为0；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "X-REWORK",
+      "category": "support_rework",
+      "phase": "exit",
+      "milestone_id": null,
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "退出返工",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0.0,
+          "base": 1500.0,
+          "high": 6000.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 8,
+          "high": 24
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "未知迁移故障的情景预留，不重复计主迁移；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "X-NOTICE",
+      "category": "acquisition",
+      "phase": "exit",
+      "milestone_id": null,
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "退出对接",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 125.0,
+          "base": 375.0,
+          "high": 1000.0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 1,
+          "base": 2,
+          "high": 4
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 1,
+          "base": 2,
+          "high": 4
+        }
+      },
+      "reason": "承诺/交接沟通单列；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "X-MATERIALS_EQUIPMENT",
+      "category": "materials_equipment",
+      "phase": "exit",
+      "milestone_id": null,
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "退出不适用投入",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "本计算试点无新设备和额外常规交付；交接人工在X-MIGRATE、返工在X-REWORK计，故本行为0；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "X-PAY",
+      "category": "tax_payment",
+      "phase": "exit",
+      "milestone_id": null,
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "退出支付附加预留",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 0,
+          "base": 100,
+          "high": 500
+        },
+        "owner_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "team_hours": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "退出账务处理情景，非实际债务；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    },
+    {
+      "id": "X-MIGRATE",
+      "category": "shutdown_migration",
+      "phase": "exit",
+      "milestone_id": null,
+      "basis": "one_off",
+      "status": "estimated",
+      "unit": "退出迁移/交接人工",
+      "quantity": {
+        "low": 1,
+        "base": 1,
+        "high": 1
+      },
+      "per_quantity": {
+        "cash": {
+          "low": 2000.0,
+          "base": 7500.0,
+          "high": 20000.0
+        },
+        "owner_hours": {
+          "low": 2,
+          "base": 4,
+          "high": 8
+        },
+        "team_hours": {
+          "low": 16,
+          "base": 40,
+          "high": 80
+        },
+        "tokens": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        },
+        "relationship_uses": {
+          "low": 0,
+          "base": 0,
+          "high": 0
+        }
+      },
+      "reason": "迁移、恢复和交接主工时；现金为含税外采等价估算情景，非报价/拨款。未列工时在本阶段人工行计、调用在推理行计，禁止重复。",
+      "owner_role": "拟工程/研究负责人，实际承接未确认",
+      "source": "planning/04-实施路线与资源.md#成本假设；tools/build_prd_assets.py",
+      "as_of": "2026-11-16"
+    }
+  ]
+}

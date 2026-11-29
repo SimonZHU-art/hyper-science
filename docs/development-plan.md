@@ -1,56 +1,44 @@
-# Development plan
+# Reference migration plan
 
-Start: **2026-11-26**. Target completion: **2026-12-05**, ten calendar days. Absolute cutoff: **2026-12-09**, fourteen calendar days inclusive. Dates and daily commit counts use **America/Los_Angeles**.
+The user supplied the complete `Hyper-Science-Workbench-handoff-c7bc583.zip` on **2026-11-28** and requested that the final public repository match it exactly. This replaces the previous S08–S21 reconstruction plan. S01–S07 remain historical completed work.
 
-The user requested real incremental development and direct pushes to the public repository `SimonZHU-art/hyper-science`, with an explanation after every commit. Development sessions are scheduled twice daily, at 10:15 and 18:15. A commit happens when its coherent change and checks are ready, so actual commit times and intervals vary with the work. The setup commit is an additional first-day commit. There is a hard maximum of three project commits per calendar day.
+Project start: **November 26**. Revised target and hard deadline: **December 2**, seven calendar days inclusive. Dates use **America/Los_Angeles**. Three daily development sessions start at **10:15, 15:15 and 20:15**, targeting verified pushes and reports by **12:15, 17:15 and 22:15**. The first migration slice is an additional authorized Nov 28 session, subject to the same maximum of **three actual commits per calendar day**. No empty commits, fabricated development activity, author identities or backdated timestamps.
 
-Each morning session targets a push and report by **12:15**; each evening session targets **20:15**, in America/Los_Angeles. Record missed targets and recovery actions. S02 missed its Nov 26 morning target and was committed at 16:10. S03 missed its Nov 26 evening target and was recovered Nov 27 at 02:27. S04 began Nov 27 at 11:03 after a recorded 10:33 trigger; a later clock check observed 19:51, after its 12:15 target. The intervening execution gap is not explained. S05 resumed at 20:04 PST and also missed its 20:15 target while implementation and verification were in progress; it was completed in the Nov 27 evening recovery. Do not describe these sessions as on time.
+The reference has **236 files** under `Hyper-Science-Workbench/`. ZIP SHA256: `c3c7ac278bccb490be1c111ac871f30936c388d692da2cb827ec7805403ced58`. Modules are integrated in dependency order and copied without source edits. A commit records real integration/validation of existing code, not a claim that the code was newly authored here. Reference prose and historical test counts remain reference content; only checks actually run here count as new validation.
 
-The saved Los Angeles timezone did not prevent another 02:16 local trigger on Nov 27. The same intended local schedule is now represented with explicit UTC times for this fixed PST date range, ending Dec 9 at 18:15 local. The Nov 27 morning trigger was observed at 10:33, so punctual execution remains unverified. Do not create duplicate commits for an already completed session.
+## Scheduled increments
 
-Recovery update after S07: S05 was completed as the third actual Nov 27 commit. S06 and S07 were implemented and verified in the Nov 28 morning and evening sessions, restoring the planned sequence. Continue with S08 on Nov 29 morning and do not repeat completed slices. S07 provides explicit offline discovery batches and replayed failure receipts; live providers and browser discovery remain their scheduled later slices. Dec 5 remains the delivery target and Dec 9 the hard cutoff. Timing reliability remains a material risk; verify each coherent slice and report any missed target without dropping required checks.
+| Slice | Date | Start | Reference files | Integration scope |
+| --- | --- | --- | --- | --- |
+| M01 | 2026-11-28 | ad_hoc | 25 | 验证规则、授权与持久任务基础 |
+| M02 | 2026-11-29 | 10:15 | 31 | 数据结构、来源依据与基础判断 |
+| M03 | 2026-11-29 | 15:15 | 19 | 检索连接、边界与研究选择 |
+| M04 | 2026-11-29 | 20:15 | 7 | 机制记录、召回与验证方案结构 |
+| M05 | 2026-11-30 | 10:15 | 11 | 探索引擎与研究存储 |
+| M06 | 2026-11-30 | 15:15 | 32 | 完整后端 API 与原版测试 |
+| M07 | 2026-11-30 | 20:15 | 29 | 前端依赖、通用组件与样式 |
+| M08 | 2026-12-01 | 10:15 | 17 | 材料、结构和证据页面 |
+| M09 | 2026-12-01 | 15:15 | 17 | 候选、验证和历史页面 |
+| M10 | 2026-12-01 | 20:15 | 3 | 网页入口与完整交互联调 |
+| M11 | 2026-12-02 | 10:15 | 18 | 原版研究规划、示例与变更资料 |
+| M12 | 2026-12-02 | 15:15 | 21 | 学生交接资料及原始案例工具 |
+| M13 | 2026-12-02 | 20:15 | 6 | 正式切换、清理旧实现与逐文件验收 |
 
-No empty commits, fabricated failures, backdated timestamps, rewritten authorship, or prebuilt changes released on a cosmetic schedule. A session may produce no commit when a check fails or the next slice needs more work. Successful slices are committed and pushed directly without another approval request. Missed sessions do not justify exceeding the daily limit. The cutoff is a stop condition, not a reason to claim unfinished features are complete.
+The per-file allocation is recorded locally with the immutable reference manifest. The slices cover every reference file exactly once. Actual commit times follow completed checks; stored schedule times are not a guarantee of platform execution. Preserve evidence of delays and recover dependencies without exceeding the daily cap. Do not extend the Dec 2 deadline without a new user decision.
 
-## Planned slices
+## Verification and final parity
 
-Each row is a candidate commit, not permission to skip verification. Adjacent work can be consolidated if its dependency or size warrants it; update this plan and the progress log when doing so.
+- M01 runs the supplied `verification` and `prototype` suites and actual CLI operations. The existing application remains usable while modules are integrated.
+- M02–M05 check import/dependency closure and meaningful domain operations in a separate environment pinned to `app/requirements-lock.txt`. Optional components remain explicitly identified; no paid model requests are implied.
+- M06 runs the complete available reference backend suite and real local API checks. Do not inherit the source README's historical 208/210 test counts.
+- M07–M09 install the exact frontend lockfile and check available TypeScript/component dependencies. The full browser entry point arrives in M10; do not describe a partial source tree as a built website.
+- M10 builds/lints the complete frontend and exercises actual browser workflows, including saved frames, historical navigation and independent exports where supported without external credentials.
+- M11–M12 integrate the reference's original research materials and student handoff. Preserve their bytes and distinguish them from newly generated results.
+- M13 replaces the six root files, removes tracked legacy-only files, then verifies **the complete Git path set and every Git blob SHA256** against the archive. There must be 236 target files, no missing or differing files and no tracked extras. `.git` metadata and local ignored runtime/reference/report files are outside this published-tree comparison.
+- Run startup and applicable tests/build from a fresh extraction of the final Git archive. Source equality does not by itself prove runtime compatibility. Report any observed limitation accurately; do not silently alter the reference while claiming exact parity.
 
-| Slice | Target date | Milestone | Concrete result and check |
-| --- | --- | --- | --- |
-| S01 | Nov 26 setup | P0 | Requirements, layer/ID contracts, unchanged fixture/checker baseline, CLI inspection and malformed-input checks |
-| S02 | Nov 26 morning | P1 | Grounded units, evidence reading scope, exact quote locations, minimal baseline mapping; cases 01, 02, 03, 07 |
-| S03 | Nov 26 evening | P1 | SQLite topics and immutable confirmed frame versions; preserve question and source identities; save/reopen checks |
-| S04 | Nov 27 morning | P1 | FastAPI routes, request schemas, service validation and explicit errors; pin backend dependencies |
-| S05 | Nov 27 evening | P1 | React task shell, settings, bilingual intake/frame review; pin frontend dependencies and exercise controls |
-| S06 | Nov 28 morning | P2 | Source-only mechanism graph extraction/management, same-domain references, semantic signature examples; case 04 |
-| S07 | Nov 28 evening | P2 | Discovery jobs, batches, consent/caps, cancellation, source receipts, snapshot fallback and injected 429; case 08 |
-| S08 | Nov 29 morning | P3 | ID-based mapping, extra-slot isolation, missing-endpoint diagnosis and draft revisions; cases 05–06 |
-| S09 | Nov 29 evening | P3 | Three-valued conditions, role/direction/unit checks, separate method/empirical states; case 09 |
-| S10 | Nov 30 morning | P3 | Candidate and mechanism browser views, zero-result reasons, run selection and saved progress |
-| S11 | Nov 30 evening | P3 | Small mechanism composition with component sources, interfaces, transformation assumptions and calibration checks |
-| S12 | Dec 1 morning | P4 | Prior-work queries/contrasts and discriminating predictions; case 10 plus same-observation regression |
-| S13 | Dec 1 evening | P4 | Versioned validation workspace with controls, falsifiers, observations, resources and frozen design |
-| S14 | Dec 2 morning | P5 | Gates before ranking; explicit decision reasons and separate review/execution authorization |
-| S15 | Dec 2 evening | P5 | Historical candidate identity, negative findings and meaningful condition branches; case 12 |
-| S16 | Dec 3 morning | P5 | Candidate/round ZIPs, manifests, frozen replay inputs, independent verifier and export state; case 11 |
-| S17 | Dec 3 evening | P5 | Browser regression: export candidate A, return to list, export B from another round; reopen old frame |
-| S18 | Dec 4 morning | P2/P6 | Public search providers with rate-limit fallback and exact source scope; test live public retrieval when available |
-| S19 | Dec 4 evening | P6 | Optional model settings/adapter with bounded repair and source-only requests; offline mode remains complete |
-| S20 | Dec 5 morning | P6 | All 12 contract outputs, additional new case, UI error/duplicate-click regression, dependency/build checks |
-| S21 | Dec 5 evening | P6 | Fresh-extraction startup and browser demo; final source archive and three verified research packages |
+The current intermediate README, reconstruction docs, `hyperscience/`, `frontend/`, old tests/checker and other legacy-only paths will be removed from the final tracked tree. Their Git history and prior source archives are retained. Runtime databases and credentials are never copied into the release. Local pre-commit checks, byte-preservation attributes, reference manifest and parity checker live outside the final tracked tree so that they do not create extra published files.
 
-Reference default discovery caps: 20 mechanisms, 8 deep evaluations, 3 priority comparisons, 40 query groups, 120 sources, 28 model calls. Repair and expansion share that call budget. Provider access or model credentials must be reported accurately; they cannot be simulated and described as live verification.
+Each commit still needs a standalone Chinese report: actual link/time, what was integrated, validation, remaining scope, next step, and one or two concepts useful for the user's master's admissions interview. Do not equate a delivered lesson with demonstrated understanding. Save actual source/report/lesson artifacts in the user's Obsidian vault, and keep personal learning information out of the public repository.
 
-## Commit and reporting procedure
-
-1. Read the actual repository, this plan and `docs/progress.md`; resume the first unfinished dependency.
-2. Reconcile remote history before edits. Inspect any existing local work rather than resetting it.
-3. Implement one coherent slice with a runnable acceptance path and a meaningful failure check.
-4. Run relevant checks and review the diff. Do not modify supplied acceptance expectations to make a failure pass.
-5. Immediately before creating a commit, run `python3 tools/commit_budget.py`. Stop if three commits already exist for today's Los Angeles date, or history cannot be inspected. Count all project commits across refs; fetch first when a remote exists.
-6. Include progress documentation in the same commit. Use current timestamps and the configured identity. Push the existing commit; a failed push is retried without manufacturing another commit.
-7. Report in Chinese: commit link/hash, what changed, milestone completed, observed checks, remaining limitations and next slice. Do not claim a push succeeded without checking the remote.
-8. Archive a clean source snapshot and the user-visible progress summary to the selected Obsidian vault. Exclude runtime data, private attachments, credentials, tool logs and internal notes.
-
-After successful delivery, stop the development schedule. If work remains at the absolute cutoff, stop committing and report the exact unfinished scope.
+Fetch and inspect remote history before every commit. Use the local daily-budget guard, never amend or force-push to fabricate progress. Stop the automation when exact-source delivery and required checks are complete. If the deadline passes with unfinished work, stop new commits and report the remaining scope rather than claiming completion.

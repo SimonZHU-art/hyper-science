@@ -1,0 +1,13 @@
+{
+  "version": "plan-0.2.0-draft",
+  "scope": "6个正式门槛合约样例；不是领域专家金标或真实研究输入",
+  "scientific_review": "not_run",
+  "cases": {
+    "F01": "1d9701b2a64d50870fe200e1138c17ea2c9f1994e592a485f872dfc53bed0d1a",
+    "F02": "206cb6b482ec06c1bba29a95b78b215351260ed4f3d4081f49709794794ae6a3",
+    "F03": "19088c81d8f5a012f4f7de263c3e5112723c142cf540829dc9306fde88e6a281",
+    "F04": "b48a36b8380fa9a19a30f7d8b5e4911fd38b5ab4e50eb16a01c2a191024b5f70",
+    "F05": "f8efd7c5c4ed8e9bad5c9a64d19e38eb997cf965a1f099b5edcac2925c03d491",
+    "F06": "b80702fba743c924fc6bcd4cc4557685678d7a17c2edd5624c569c4a8c2223ae"
+  }
+}

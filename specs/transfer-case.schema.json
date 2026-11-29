@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hyper Science linear transport contract case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "nature",
+    "sources",
+    "mapping_mode",
+    "source_frame",
+    "target_frame",
+    "source_support",
+    "preconditions",
+    "test_plan",
+    "increment_review",
+    "expected"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "nature": {
+      "const": "contract_example_not_scientific_gold"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "locator",
+          "claim_scope"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "locator": {
+            "type": "string"
+          },
+          "claim_scope": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mapping_mode": {
+      "enum": [
+        "same_dimension",
+        "nondimensional"
+      ]
+    },
+    "source_frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "role",
+              "unit"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "drive",
+                  "flow",
+                  "resistance"
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "normalizer": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "unit"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "relation"
+            ],
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "relation": {
+                "enum": [
+                  "promotes",
+                  "inhibits"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "target_frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "role",
+              "unit"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "drive",
+                  "flow",
+                  "resistance"
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "normalizer": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "unit"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "relation"
+            ],
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "relation": {
+                "enum": [
+                  "promotes",
+                  "inhibits"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_support": {
+      "enum": [
+        "met",
+        "not_met",
+        "unknown"
+      ]
+    },
+    "preconditions": {
+      "type": "object",
+      "minProperties": 3,
+      "required": [
+        "linearity",
+        "steady",
+        "parameter_fixed"
+      ],
+      "additionalProperties": {
+        "enum": [
+          "met",
+          "not_met",
+          "unknown"
+        ]
+      }
+    },
+    "test_plan": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "baseline_ref",
+            "prediction",
+            "refutation"
+          ],
+          "properties": {
+            "baseline_ref": {
+              "type": "string"
+            },
+            "prediction": {
+              "type": "string"
+            },
+            "refutation": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "increment_review": {
+      "enum": [
+        "met",
+        "not_met",
+        "unknown"
+      ]
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "formal_status",
+        "judgment_status",
+        "auto_execute"
+      ],
+      "properties": {
+        "formal_status": {
+          "enum": [
+            "met",
+            "not_met",
+            "unknown"
+          ]
+        },
+        "judgment_status": {
+          "enum": [
+            "does_not_meet",
+            "needs_evidence",
+            "needs_review"
+          ]
+        },
+        "auto_execute": {
+          "const": false
+        }
+      }
+    }
+  }
+}

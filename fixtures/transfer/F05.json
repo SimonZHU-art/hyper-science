@@ -1,0 +1,120 @@
+{
+  "id": "F05",
+  "nature": "contract_example_not_scientific_gold",
+  "sources": [
+    {
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law",
+      "locator": "Description of Ohm’s Law",
+      "claim_scope": "线性电压电流关系及适用/不适用范围；不证明任何新目标场景有效"
+    },
+    {
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-7-viscosity-and-turbulence",
+      "locator": "Flow rate and resistance / equations 14.18—14.19",
+      "claim_scope": "层流不可压缩流体均匀圆管的Q=压差/R及其前提；不证明跨域等价的实证结果"
+    }
+  ],
+  "mapping_mode": "nondimensional",
+  "source_frame": {
+    "domain": "electrical-a",
+    "nodes": [
+      {
+        "id": "electrical-a-drive",
+        "role": "drive",
+        "unit": "volt",
+        "normalizer": {
+          "value": 1,
+          "unit": "volt"
+        }
+      },
+      {
+        "id": "electrical-a-flow",
+        "role": "flow",
+        "unit": "ampere",
+        "normalizer": {
+          "value": 1,
+          "unit": "ampere"
+        }
+      },
+      {
+        "id": "electrical-a-resistance",
+        "role": "resistance",
+        "unit": "ohm",
+        "normalizer": {
+          "value": 1,
+          "unit": "ohm"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "electrical-a-drive",
+        "to": "electrical-a-flow",
+        "relation": "promotes"
+      },
+      {
+        "from": "electrical-a-resistance",
+        "to": "electrical-a-flow",
+        "relation": "inhibits"
+      }
+    ]
+  },
+  "target_frame": {
+    "domain": "hydraulic",
+    "nodes": [
+      {
+        "id": "hydraulic-drive",
+        "role": "drive",
+        "unit": "pascal",
+        "normalizer": null
+      },
+      {
+        "id": "hydraulic-flow",
+        "role": "flow",
+        "unit": "meter**3/second",
+        "normalizer": {
+          "value": 1,
+          "unit": "meter**3/second"
+        }
+      },
+      {
+        "id": "hydraulic-resistance",
+        "role": "resistance",
+        "unit": "pascal*second/meter**3",
+        "normalizer": {
+          "value": 1,
+          "unit": "pascal*second/meter**3"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "hydraulic-drive",
+        "to": "hydraulic-flow",
+        "relation": "promotes"
+      },
+      {
+        "from": "hydraulic-resistance",
+        "to": "hydraulic-flow",
+        "relation": "inhibits"
+      }
+    ]
+  },
+  "source_support": "met",
+  "preconditions": {
+    "linearity": "met",
+    "steady": "met",
+    "parameter_fixed": "met",
+    "laminar_incompressible_uniform_tube": "met"
+  },
+  "test_plan": {
+    "baseline_ref": "synthetic-linear-law-baseline",
+    "prediction": "固定电阻的线性模型中，驱动加倍则流量加倍",
+    "refutation": "控制条件满足时仍不出现预先限定的线性响应，则目标模型适配需否定或补证"
+  },
+  "increment_review": "met",
+  "expected": {
+    "formal_status": "unknown",
+    "judgment_status": "needs_evidence",
+    "auto_execute": false
+  }
+}
