@@ -1,0 +1,181 @@
+{
+  "source_run": "de-identified-regression-fixture",
+  "scope": "actual rejected graph structure only; no scientific approval and no paper abstract",
+  "rows": [
+    {
+      "native": {
+        "native_id": "regression-mechanism-1",
+        "entities": [
+          "当前节点",
+          "主后继节点",
+          "备后继节点",
+          "DRB组",
+          "消息"
+        ],
+        "relations": [
+          {
+            "direction": "promotes",
+            "from_entity": "主后继节点",
+            "to_entity": "消息"
+          },
+          {
+            "direction": "promotes",
+            "from_entity": "备后继节点",
+            "to_entity": "消息"
+          },
+          {
+            "direction": "inhibits",
+            "from_entity": "主后继节点",
+            "to_entity": "备后继节点"
+          },
+          {
+            "direction": "associates",
+            "from_entity": "DRB组",
+            "to_entity": "当前节点"
+          }
+        ]
+      },
+      "draft": {
+        "mapping": [
+          {
+            "extra_assumption": "道路网络可被离散为站点与连接，且站点可承担中继角色",
+            "preserved_relation": "当前节点是推进组推进的起点，决定下一组构造位置",
+            "source_element": "当前节点",
+            "target_element": "补给推进中的当前站点（仓储点或已确认可达的中继点）"
+          },
+          {
+            "extra_assumption": "主用下一站在正常条件下可通行且容量足够",
+            "preserved_relation": "主后继承担消息投递，对应主用下一站承担配送推进",
+            "source_element": "主后继节点",
+            "target_element": "主用下一站（首选道路或连接）"
+          },
+          {
+            "extra_assumption": "备用下一站与主用下一站不共享同一失效源（暴雨空间相关性下可能不成立）",
+            "preserved_relation": "备后继在主失效时接管，对应备用下一站在主用中断时接管推进",
+            "source_element": "备后继节点",
+            "target_element": "备用下一站（替代道路或连接）"
+          }
+        ],
+        "relations": [
+          {
+            "basis": "原生关系为主后继促进消息投递；迁移为主用下一站促进配送任务推进，方向一致但目标对象语义改变。",
+            "source_direction": "promotes",
+            "source_from": "主后继节点",
+            "source_to": "消息",
+            "target_direction": "promotes",
+            "target_from": "主用下一站",
+            "target_to": "配送任务"
+          },
+          {
+            "basis": "原生关系为备后继在主失效时促进消息投递；迁移为备用下一站在主用中断时促进配送任务推进。",
+            "source_direction": "promotes",
+            "source_from": "备后继节点",
+            "source_to": "消息",
+            "target_direction": "promotes",
+            "target_from": "备用下一站",
+            "target_to": "配送任务"
+          },
+          {
+            "basis": "原生关系为主后继抑制备后继接管（主成功则备不接管）；迁移中主用可用时备用不被调用，但“抑制”在道路场景的方向语义需重新界定，故标unknown。",
+            "source_direction": "inhibits",
+            "source_from": "主后继节点",
+            "source_to": "备后继节点",
+            "target_direction": "unknown",
+            "target_from": "主用下一站",
+            "target_to": "备用下一站"
+          }
+        ]
+      },
+      "saved_errors": [
+        "关系端点与逐项映射不一致：主后继节点 → 消息",
+        "关系端点与逐项映射不一致：备后继节点 → 消息",
+        "关系端点与逐项映射不一致：主后继节点 → 备后继节点"
+      ]
+    },
+    {
+      "native": {
+        "native_id": "regression-mechanism-2",
+        "entities": [
+          "电阻面",
+          "核心栖息地斑块",
+          "电流密度",
+          "扩散路径",
+          "景观"
+        ],
+        "relations": [
+          {
+            "direction": "inhibits",
+            "from_entity": "电阻面",
+            "to_entity": "电流密度"
+          },
+          {
+            "direction": "promotes",
+            "from_entity": "电流密度",
+            "to_entity": "扩散路径"
+          },
+          {
+            "direction": "associates",
+            "from_entity": "核心栖息地斑块",
+            "to_entity": "扩散路径"
+          }
+        ]
+      },
+      "draft": {
+        "mapping": [
+          {
+            "extra_assumption": "道路通行阻力可被赋为标量并与实际通行时间单调相关",
+            "preserved_relation": "电阻面抑制电流密度，对应通行阻力抑制补给路径流量",
+            "source_element": "电阻面",
+            "target_element": "道路与连接的通行阻力面（中断或拥堵提高阻力）"
+          },
+          {
+            "extra_assumption": "多路径流量分配可近似电流分布，且需求可被分摊",
+            "preserved_relation": "电流密度促进扩散路径，对应流量密度指示最可能使用的补给路径",
+            "source_element": "电流密度",
+            "target_element": "补给路径上的流量密度（多路径分配后的使用强度）"
+          },
+          {
+            "extra_assumption": "仓储点与需求点可作为电流注入与汇出端点",
+            "preserved_relation": "核心斑块间经电阻面关联扩散路径，对应仓储点与需求点间经道路网关联补给路径",
+            "source_element": "核心栖息地斑块",
+            "target_element": "补给仓储点与需求点"
+          }
+        ],
+        "relations": [
+          {
+            "basis": "原生关系为电阻面抑制电流密度；迁移为通行阻力抑制补给路径流量密度，方向一致。",
+            "source_direction": "inhibits",
+            "source_from": "电阻面",
+            "source_to": "电流密度",
+            "target_direction": "inhibits",
+            "target_from": "通行阻力面",
+            "target_to": "补给路径流量密度"
+          },
+          {
+            "basis": "原生关系为高电流密度促进扩散路径；迁移为高流量密度指示替代补给路径，方向一致但目标语义改变。",
+            "source_direction": "promotes",
+            "source_from": "电流密度",
+            "source_to": "扩散路径",
+            "target_direction": "promotes",
+            "target_from": "补给路径流量密度",
+            "target_to": "替代补给路径"
+          },
+          {
+            "basis": "原生关系为核心斑块与扩散路径关联；迁移为仓储点与需求点与替代补给路径关联，方向为关联。",
+            "source_direction": "associates",
+            "source_from": "核心栖息地斑块",
+            "source_to": "扩散路径",
+            "target_direction": "associates",
+            "target_from": "补给仓储点与需求点",
+            "target_to": "替代补给路径"
+          }
+        ]
+      },
+      "saved_errors": [
+        "关系端点与逐项映射不一致：电阻面 → 电流密度",
+        "关系端点与逐项映射不一致：电流密度 → 扩散路径",
+        "关系端点与逐项映射不一致：核心栖息地斑块 → 扩散路径"
+      ]
+    }
+  ]
+}

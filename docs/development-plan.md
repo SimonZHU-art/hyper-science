@@ -14,8 +14,8 @@ The reference has **236 files** under `Hyper-Science-Workbench/`. ZIP SHA256: `c
 | M02 | 2026-11-29 | 10:15 | 31 | 数据结构、来源依据与基础判断 |
 | M03 | 2026-11-29 | 15:15 | 19 | 检索连接、边界与研究选择 |
 | M04 | 2026-11-29 | 20:15 | 7 | 机制记录、召回与验证方案结构 |
-| M05 | 2026-11-30 | 10:15 | 11 | 探索引擎与研究存储 |
-| M06 | 2026-11-30 | 15:15 | 32 | 完整后端 API 与原版测试 |
+| M05 | 2026-11-30 | 10:15 | 14 | 探索引擎与研究存储 |
+| M06 | 2026-11-30 | 15:15 | 29 | 完整后端 API 与原版测试 |
 | M07 | 2026-11-30 | 20:15 | 29 | 前端依赖、通用组件与样式 |
 | M08 | 2026-12-01 | 10:15 | 17 | 材料、结构和证据页面 |
 | M09 | 2026-12-01 | 15:15 | 17 | 候选、验证和历史页面 |
@@ -23,6 +23,8 @@ The reference has **236 files** under `Hyper-Science-Workbench/`. ZIP SHA256: `c
 | M11 | 2026-12-02 | 10:15 | 18 | 原版研究规划、示例与变更资料 |
 | M12 | 2026-12-02 | 15:15 | 21 | 学生交接资料及原始案例工具 |
 | M13 | 2026-12-02 | 20:15 | 6 | 正式切换、清理旧实现与逐文件验收 |
+
+M05 includes the API factory and two shared test modules originally assigned to M06: the selected exploration/recall tests import those modules. This dependency adjustment preserves all source bytes, the total 236-file allocation and the completion date. M06 still integrates the server entry point and completes full backend validation.
 
 The per-file allocation is recorded locally with the immutable reference manifest. The slices cover every reference file exactly once. Actual commit times follow completed checks; stored schedule times are not a guarantee of platform execution. Preserve evidence of delays and recover dependencies without exceeding the daily cap. Do not extend the Dec 2 deadline without a new user decision.
 
