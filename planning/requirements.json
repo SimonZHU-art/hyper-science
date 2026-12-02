@@ -1,0 +1,893 @@
+{
+  "plan_version": "plan-0.3.0-draft",
+  "scope": "整个产品；first_version为首次能力交付，后续完整程度见PRD",
+  "requirements": [
+    {
+      "id": "R01",
+      "name": "课题定义与结构抽象",
+      "first_version": "v0.1",
+      "layer": "judgment",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC01",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "implemented_in_local_prototype",
+      "test_status": "engineering_verified",
+      "full_version": "v0.1",
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Open entities/relations/observables; user confirmation and immutable question versions.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      }
+    },
+    {
+      "id": "R02",
+      "name": "证据取得与研究检索",
+      "first_version": "v0.1",
+      "layer": "judgment",
+      "implementation": "适配",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC02",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "implemented_in_local_prototype",
+      "test_status": "engineering_verified",
+      "full_version": "v0.1",
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Public abstract/metadata retrieval and three-route search logs; no general fulltext/vector retrieval.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      },
+      "prototype_v040": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Actual indexed discipline metadata and field-filtered source search; abstract-level evidence only.",
+        "evidence": "../evidence/prototype-v040-acceptance.md",
+        "design": "11-来源先行的跨领域发现.md"
+      }
+    },
+    {
+      "id": "R03",
+      "name": "规律与机制卡管理",
+      "first_version": "v0.1",
+      "layer": "judgment",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC03",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "implemented_in_local_prototype",
+      "test_status": "engineering_verified",
+      "full_version": "v0.1",
+      "contract_spec": "06-判断规则与冻结样例.md",
+      "technical_prototype": {
+        "status": "partial_engineering_verified",
+        "version": "0.1.0-technical",
+        "evidence": "../evidence/technical-v03-summary.json",
+        "scope": "本地结构化样例/形式判断/任务/权限/用量/导出中的对应局部能力；完整AC仍未验收"
+      },
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Version-bound mechanism proposals with sources and boundaries; no professionally approved general library.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      },
+      "prototype_v040": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Target-blind native mechanism cards with original question/object/relations and anchored source quotes.",
+        "evidence": "../evidence/prototype-v040-acceptance.md",
+        "design": "11-来源先行的跨领域发现.md"
+      }
+    },
+    {
+      "id": "R04",
+      "name": "跨领域候选召回",
+      "first_version": "v0.1",
+      "layer": "judgment",
+      "implementation": "适配加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC04",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "implemented_in_local_prototype",
+      "test_status": "engineering_verified",
+      "full_version": "v0.1",
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Question-driven search across proposed source domains; no seed requirement; zero candidates allowed.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      },
+      "prototype_v040": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Three external catalog fields searched; same/adjacent/unclassified sources excluded from crossover quota.",
+        "evidence": "../evidence/prototype-v040-acceptance.md",
+        "design": "11-来源先行的跨领域发现.md"
+      }
+    },
+    {
+      "id": "R05",
+      "name": "结构映射与compare combine",
+      "first_version": "v0.1",
+      "layer": "judgment",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC05",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "implemented_in_local_prototype",
+      "test_status": "engineering_verified",
+      "full_version": "v0.1",
+      "contract_spec": "06-判断规则与冻结样例.md",
+      "technical_prototype": {
+        "status": "partial_engineering_verified",
+        "version": "0.1.0-technical",
+        "evidence": "../evidence/technical-v03-summary.json",
+        "scope": "本地结构化样例/形式判断/任务/权限/用量/导出中的对应局部能力；完整AC仍未验收"
+      },
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Explicit element mapping, assumptions, unmapped parts and proposed relation direction checks.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      },
+      "prototype_v040": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Target mappings bind immutable native entities and relation directions; no source rewrite during transfer.",
+        "evidence": "../evidence/prototype-v040-acceptance.md",
+        "design": "11-来源先行的跨领域发现.md"
+      }
+    },
+    {
+      "id": "R06",
+      "name": "迁移边界与方法适配审查",
+      "first_version": "v0.1",
+      "layer": "judgment",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC06",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "implemented_in_local_prototype",
+      "test_status": "engineering_verified",
+      "full_version": "v0.1",
+      "contract_spec": "06-判断规则与冻结样例.md",
+      "technical_prototype": {
+        "status": "partial_engineering_verified",
+        "version": "0.1.0-technical",
+        "evidence": "../evidence/technical-v03-summary.json",
+        "scope": "本地结构化样例/形式判断/任务/权限/用量/导出中的对应局部能力；完整AC仍未验收"
+      },
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Deterministic integrity/formal checks; scientific applicability remains unknown and domain review not run.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      },
+      "prototype_v040": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Independent deterministic source/structure checks; source-system classification and scientific equivalence remain unverified.",
+        "evidence": "../evidence/prototype-v040-acceptance.md",
+        "design": "11-来源先行的跨领域发现.md"
+      }
+    },
+    {
+      "id": "R07",
+      "name": "增量与已有工作审查",
+      "first_version": "v0.1",
+      "layer": "judgment",
+      "implementation": "适配加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC07",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "implemented_in_local_prototype",
+      "test_status": "engineering_verified",
+      "full_version": "v0.1",
+      "contract_spec": "06-判断规则与冻结样例.md",
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Targeted prior-art queries and model overlap discussion; no global novelty certification.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      },
+      "prototype_v040": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Targeted prior-art checks and overlap critiques retained; no global novelty claim.",
+        "evidence": "../evidence/prototype-v040-acceptance.md",
+        "design": "11-来源先行的跨领域发现.md"
+      }
+    },
+    {
+      "id": "R08",
+      "name": "假设与可区分预测",
+      "first_version": "v0.1",
+      "layer": "judgment",
+      "implementation": "适配",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC08",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "implemented_in_local_prototype",
+      "test_status": "engineering_verified",
+      "full_version": "v0.1",
+      "contract_spec": "06-判断规则与冻结样例.md",
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Competing explanations, different predictions, controls and refutation conditions; not executed.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      }
+    },
+    {
+      "id": "R09",
+      "name": "候选比较与研究决策",
+      "first_version": "v0.1",
+      "layer": "judgment",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC09",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "implemented_in_local_prototype",
+      "test_status": "engineering_verified",
+      "full_version": "v0.1",
+      "contract_spec": "06-判断规则与冻结样例.md",
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Versioned traceability/completeness priority and recorded human exploration decisions.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      },
+      "prototype_v040": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Source-field coverage and traceability-based selection; partial coverage is explicit.",
+        "evidence": "../evidence/prototype-v040-acceptance.md",
+        "design": "11-来源先行的跨领域发现.md"
+      }
+    },
+    {
+      "id": "R10",
+      "name": "脑洞池与负结果回收",
+      "first_version": "v0.1",
+      "layer": "judgment",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC10",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "implemented_in_local_prototype",
+      "test_status": "engineering_verified",
+      "full_version": "v0.1",
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Park/reject records, rejected proposals and prior decisions reused as non-authoritative context.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      }
+    },
+    {
+      "id": "R11",
+      "name": "最小验证与实验设计",
+      "first_version": "v0.1",
+      "layer": "function",
+      "implementation": "适配",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC11",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.1",
+      "contract_spec": "06-判断规则与冻结样例.md",
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Proposed protocols, metrics and resources with critique-driven revision requirements.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      }
+    },
+    {
+      "id": "R12",
+      "name": "研究任务编排",
+      "first_version": "v0.3",
+      "layer": "function",
+      "implementation": "适配加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC12",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.3",
+      "bom_source": "bom.json",
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Bounded local discovery orchestration and durable checkpoints; not distributed scheduling.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      }
+    },
+    {
+      "id": "R13",
+      "name": "受控代码与计算实验",
+      "first_version": "v0.3",
+      "layer": "function",
+      "implementation": "适配加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC13",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.3",
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      }
+    },
+    {
+      "id": "R14",
+      "name": "分析反证与复现",
+      "first_version": "v0.3",
+      "layer": "function",
+      "implementation": "适配",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC14",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.3",
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      }
+    },
+    {
+      "id": "R15",
+      "name": "研究交付与写作",
+      "first_version": "v0.3",
+      "layer": "function",
+      "implementation": "适配",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC15",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.3"
+    },
+    {
+      "id": "R16",
+      "name": "研究资产与证据链",
+      "first_version": "v0.1",
+      "layer": "asset",
+      "implementation": "适配加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC16",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.1",
+      "authorization_spec": "07-授权撤销与数据边界.md",
+      "technical_prototype": {
+        "status": "partial_engineering_verified",
+        "version": "0.1.0-technical",
+        "evidence": "../evidence/technical-v03-summary.json",
+        "scope": "本地结构化样例/形式判断/任务/权限/用量/导出中的对应局部能力；完整AC仍未验收"
+      },
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Immutable migration packages with frozen question, evidence, judgment and decision snapshots.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      },
+      "prototype_v040": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Versioned source-first migration packages with frozen rules and offline native/mapping checks.",
+        "evidence": "../evidence/prototype-v040-acceptance.md",
+        "design": "11-来源先行的跨领域发现.md"
+      }
+    },
+    {
+      "id": "R17",
+      "name": "贡献事件与确认",
+      "first_version": "v0.1",
+      "layer": "asset",
+      "implementation": "标准加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC17",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.6",
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      }
+    },
+    {
+      "id": "R18",
+      "name": "现实世界研究fork",
+      "first_version": "v0.6",
+      "layer": "asset",
+      "implementation": "适配加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC18",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.6",
+      "authorization_spec": "07-授权撤销与数据边界.md"
+    },
+    {
+      "id": "R19",
+      "name": "研究PR与合并",
+      "first_version": "v0.6",
+      "layer": "function",
+      "implementation": "适配加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC19",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.6"
+    },
+    {
+      "id": "R20",
+      "name": "跨单元协作者匹配",
+      "first_version": "v0.6",
+      "layer": "function",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC20",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.6",
+      "authorization_spec": "07-授权撤销与数据边界.md"
+    },
+    {
+      "id": "R21",
+      "name": "精选机制中枢与社区治理",
+      "first_version": "v0.6",
+      "layer": "asset",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC21",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.6"
+    },
+    {
+      "id": "R22",
+      "name": "迁移影响与使用统计",
+      "first_version": "v0.6",
+      "layer": "asset",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC22",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.6"
+    },
+    {
+      "id": "R23",
+      "name": "企业靶题定义与发布",
+      "first_version": "v1.0",
+      "layer": "function",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC23",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v1.0"
+    },
+    {
+      "id": "R24",
+      "name": "靶题与研究能力匹配",
+      "first_version": "v1.0",
+      "layer": "function",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC24",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v1.0"
+    },
+    {
+      "id": "R25",
+      "name": "挑战方案与阶段里程碑",
+      "first_version": "v1.0",
+      "layer": "function",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC25",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v1.0"
+    },
+    {
+      "id": "R26",
+      "name": "转化资产与收益依据管理",
+      "first_version": "v1.0",
+      "layer": "asset",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC26",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v1.0"
+    },
+    {
+      "id": "R27",
+      "name": "贡献和转化异议处理",
+      "first_version": "v0.6",
+      "layer": "function",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC27",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.6"
+    },
+    {
+      "id": "R28",
+      "name": "领域规则与评审治理",
+      "first_version": "v0.1",
+      "layer": "function",
+      "implementation": "适配",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC28",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.1",
+      "contract_spec": "06-判断规则与冻结样例.md",
+      "technical_prototype": {
+        "status": "partial_engineering_verified",
+        "version": "0.1.0-technical",
+        "evidence": "../evidence/technical-v03-summary.json",
+        "scope": "本地结构化样例/形式判断/任务/权限/用量/导出中的对应局部能力；完整AC仍未验收"
+      },
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      }
+    },
+    {
+      "id": "R29",
+      "name": "身份组织与数据权限",
+      "first_version": "v0.1",
+      "layer": "function",
+      "implementation": "适配加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC29",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.6",
+      "authorization_spec": "07-授权撤销与数据边界.md",
+      "technical_prototype": {
+        "status": "partial_engineering_verified",
+        "version": "0.1.0-technical",
+        "evidence": "../evidence/technical-v03-summary.json",
+        "scope": "本地结构化样例/形式判断/任务/权限/用量/导出中的对应局部能力；完整AC仍未验收"
+      },
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      }
+    },
+    {
+      "id": "R30",
+      "name": "异步任务取消与恢复",
+      "first_version": "v0.1",
+      "layer": "function",
+      "implementation": "适配加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC30",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.3",
+      "authorization_spec": "07-授权撤销与数据边界.md",
+      "technical_prototype": {
+        "status": "partial_engineering_verified",
+        "version": "0.1.0-technical",
+        "evidence": "../evidence/technical-v03-summary.json",
+        "scope": "本地结构化样例/形式判断/任务/权限/用量/导出中的对应局部能力；完整AC仍未验收"
+      },
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Idempotency, cancellation, stale-version isolation and interrupted-call accounting without automatic rebilling.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      },
+      "prototype_v040": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Existing durable task, cancellation, stale version and restart contracts retained.",
+        "evidence": "../evidence/prototype-v040-acceptance.md",
+        "design": "11-来源先行的跨领域发现.md"
+      }
+    },
+    {
+      "id": "R31",
+      "name": "模型工具与能力连接器",
+      "first_version": "v0.1",
+      "layer": "function",
+      "implementation": "适配加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC31",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.1",
+      "authorization_spec": "07-授权撤销与数据边界.md",
+      "technical_prototype": {
+        "status": "partial_engineering_verified",
+        "version": "0.1.0-technical",
+        "evidence": "../evidence/technical-v03-summary.json",
+        "scope": "本地结构化样例/形式判断/任务/权限/用量/导出中的对应局部能力；完整AC仍未验收"
+      },
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Server-side typed model/public-index adapters with explicit external-data scope.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      }
+    },
+    {
+      "id": "R32",
+      "name": "用量预算与运营监测",
+      "first_version": "v0.1",
+      "layer": "function",
+      "implementation": "适配加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC32",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.1",
+      "bom_source": "bom.json",
+      "technical_prototype": {
+        "status": "partial_engineering_verified",
+        "version": "0.1.0-technical",
+        "evidence": "../evidence/technical-v03-summary.json",
+        "scope": "本地结构化样例/形式判断/任务/权限/用量/导出中的对应局部能力；完整AC仍未验收"
+      },
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Query/source/call limits and actual token/receipt accounting; cash remains unknown.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      },
+      "prototype_v040": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Four-call cap; token/receipt accounting includes truncation failure; cash unknown.",
+        "evidence": "../evidence/prototype-v040-acceptance.md",
+        "design": "11-来源先行的跨领域发现.md"
+      }
+    },
+    {
+      "id": "R33",
+      "name": "导出备份与退出",
+      "first_version": "v0.1",
+      "layer": "asset",
+      "implementation": "适配",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC33",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.6",
+      "authorization_spec": "07-授权撤销与数据边界.md",
+      "technical_prototype": {
+        "status": "partial_engineering_verified",
+        "version": "0.1.0-technical",
+        "evidence": "../evidence/technical-v03-summary.json",
+        "scope": "本地结构化样例/形式判断/任务/权限/用量/导出中的对应局部能力；完整AC仍未验收"
+      },
+      "prototype_v020": {
+        "status": "implemented_in_first_loop_scope",
+        "scope": "linear transport / trusted local workspace only; complete full-product AC not certified",
+        "evidence": "../evidence/prototype-v020-summary.json",
+        "usage": "../PROTOTYPE.md"
+      },
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "RO-Crate package and offline replay of frozen integrity/formal judgment; no research-experiment replay.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      },
+      "prototype_v040": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "RO-Crate export with source classification/native cards and frozen-code recheck.",
+        "evidence": "../evidence/prototype-v040-acceptance.md",
+        "design": "11-来源先行的跨领域发现.md"
+      }
+    },
+    {
+      "id": "R34",
+      "name": "组件版本与升级",
+      "first_version": "v0.3",
+      "layer": "function",
+      "implementation": "适配",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC34",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.3",
+      "prototype_v030": {
+        "status": "partial_implementation_engineering_verified",
+        "scope": "Frozen rule code/policy fingerprints and retained older research versions; full upgrade AC not certified.",
+        "evidence": "../evidence/prototype-v030-acceptance.md",
+        "design": "10-主动Crossover三层实现.md"
+      }
+    },
+    {
+      "id": "R35",
+      "name": "反馈产品验证与采用",
+      "first_version": "v0.3",
+      "layer": "function",
+      "implementation": "自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC35",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v0.3"
+    },
+    {
+      "id": "R36",
+      "name": "教学与跨产品扩展",
+      "first_version": "v1.0",
+      "layer": "function",
+      "implementation": "适配加自研",
+      "prd": "01-完整产品PRD.md",
+      "architecture": "02-技术架构与接口.md",
+      "acceptance": "AC36",
+      "acceptance_doc": "05-验收与评审.md",
+      "implementation_status": "not_started",
+      "test_status": "not_run",
+      "full_version": "v1.0"
+    }
+  ]
+}
