@@ -6,15 +6,34 @@ This repository is migrating to the complete user-supplied **Hyper-Science-Workb
 
 The earlier S01–S07 work reconstructed the student-guide workflow before the full implementation was available. Its history remains intact. The new M01–M13 sequence integrates the supplied implementation by dependency, verifies each meaningful increment, then removes the superseded tree. The revised deadline is **December 2**, within seven calendar days of the November 26 start, with at most three real commits per Los Angeles day. See [the revised migration plan](docs/development-plan.md).
 
-**M01–M09 integrated:** 188 reference files are present unchanged, including all 34 original page modules. M09 adds materials and structured evidence, mechanism libraries/composition, candidate exploration, transfer workspaces, study plans, trial records, validation, assets/history and settings. The three application entry files remain scheduled for M10, followed by complete original-site build and browser acceptance.
+**M01–M10 integrated:** 191 reference files are present unchanged. All 66 frontend files, including 34 page modules and the three application entry files, are now connected to the original backend. A complete production build and selected real-browser workflows passed. Final source parity still requires 42 missing files, three root-file replacements and removal of 80 legacy-only tracked paths in M11–M13; these file counts are not a functional completion percentage.
 
-M09 passed TypeScript project checking and lint for the current tree. All 17 new page modules compiled and imported in an isolated Vite library build, including their dependencies on M08 pages. Eight synthetic/static-render groups passed: numerical outcomes retain synthetic-data and pending-review labels; execution failure/cancellation do not become scientific refutation; unadopted and historical selections keep their context; study plans preserve competing predictions and mapping-change notices; PDF-table confirmation gates; precise structured-evidence locators/units; frozen but unexecuted proposals and negative-result preservation; and composition eligibility by mechanism version. M08's seven checks remain earlier evidence. These checks do not exercise browser events, hydration, effects, actual trial signatures, real extraction or frontend/backend traffic.
+M10 installed the exact npm lockfile in a fresh isolated frontend directory with Node 24.22.3/npm 12.2.3. All 30 installed package versions/integrities matched the lockfile and all 66 frontend inputs remained byte-identical. Full npm run build (TypeScript plus Vite) passed. Normal checkout lint and explicit isolated-source lint passed. The first lint attempt found no files because the parent verification directory was ignored; explicit paths resolved that verification setup issue without source edits.
 
-M07 installed the original npm lockfile with Node 24.22.3/npm 12.2.3 and verified package versions/integrities. Its shared-module/API-client checks remain historical evidence. npm blocked the optional fsevents install script under its existing policy; no override was made. The current type/lint and isolated page build pass without it; dev-file watching has not been assessed.
+The original Python server served the production build against a fresh temporary database with no model credentials. Ten actual browser workflow groups passed: manual topic/structure creation and rejection/recovery of an invalid unit; candidate decisions; frozen linear and nonlinear numerical validations; two saved versions and browser downloads; preservation of an earlier source/result snapshot; mobile navigation and keyboard focus; English switching and reload persistence; material provenance/locator preview; manual open-problem framing; and desktop layout/console inspection. At 390 px, inspected asset/settings/material views had no document-level horizontal overflow; desktop inspection used 1280 px. These are selected workflows, not exhaustive coverage of every page or accessibility behavior.
 
-The last full backend run remains M06: 210 original application/prototype/verification cases collected, **207 passed, 3 skipped, 0 failed**. Skips cover optional real OCR (Pillow absent), PDF-grid extraction (pdfplumber absent) and Windows-only DPAPI profiles on macOS. Five actual loopback HTTP groups also passed with synthetic numerical data, independent exports and server restart persistence. Those backend checks were not repeated in M07–M09. The earlier legacy implementation's 117 tests remain separate historical evidence from M02. Real model/literature services, optional inference engines, real reviewer identity and scientific experiments have not been validated. macOS uses server environment configuration for model credentials; the original Windows-protected key-saving path is unavailable here.
+The two browser-downloaded research packages independently reproduced their synthetic supports_model and against_model outcomes with matching input fingerprints and metrics. Both retained synthetic_demo and needs_domain_review. The preview service was stopped and its temporary database removed. Real provider discovery, external model calls, real OCR/PDF table extraction and reviewer/trial-signature workflows were not exercised in this browser run.
 
-To exercise the migrated foundation in an isolated environment:
+The unchanged production JavaScript bundle is 653.71 kB minified (193.29 kB gzip), exceeding Vite's default 500 kB chunk warning. The existing npm policy blocked the optional fsevents install script; no override was made. Production build/browser checks passed, while dev-file watching remains unassessed.
+
+The last full backend run remains M06: 210 original application/prototype/verification cases collected, **207 passed, 3 skipped, 0 failed**. Skips cover optional real OCR (Pillow absent), PDF-grid extraction (pdfplumber absent) and Windows-only DPAPI profiles on macOS. Five actual loopback HTTP groups also passed with synthetic numerical data, independent exports and server restart persistence. The full backend suite was not repeated in M07–M10; M10 added real browser workflows and independent exports. The earlier legacy implementation's 117 tests remain separate historical evidence from M02. Real model/literature services, optional inference engines, real reviewer identity and scientific experiments have not been validated. macOS uses server environment configuration for model credentials; the original Windows-protected key-saving path is unavailable here.
+
+To run the original workbench locally (tested with Python 3.12.6 and Node 24.22.3/npm 12.2.3):
+
+```sh
+python3 -m venv .venv-prd
+.venv-prd/bin/python -m pip install -r app/requirements-lock.txt
+cd web
+npm ci
+npm run build
+cd ..
+.venv-prd/bin/python -m app.server
+```
+
+Open **http://127.0.0.1:8765/**. The same server serves the original browser interface and API. Manual topic entry and the clearly labeled numerical demonstration work without a model connection; active external discovery requires configuration. Local research records stay outside Git.
+
+To exercise the migrated foundation separately:
+
 
 ```sh
 python3 -m venv .venv-prd
@@ -25,9 +44,9 @@ python3 -m venv .venv-prd
 
 For example, `app.domain.draft_frame` can create a provisional question frame and `app.topic_intake.review_topic` can check whether a suggested structure is grounded in the original question. These remain reviewable proposals; keyword recognition, valid graph IDs or matching dimensions do not establish scientific support.
 
-The full reference backend, browser interface and final source parity are pending later migration slices. The following describes the still-available S07 workbench during this transition; the supplied root README and entry points replace it at final cutover.
+The original backend and browser interface are now integrated. M11–M13 add planning/student handoff files and perform final source cutover and fresh-archive acceptance. The following describes the earlier S07 implementation retained during migration; its folders and temporary documentation leave the final tracked tree while Git history is preserved.
 
-## Current milestone
+## Earlier S07 implementation
 
 **P2 offline services: native mechanisms and durable discovery batches, with the P1 browser workbench available.** The bilingual React interface preserves a question, edits objects/outcomes/conditions, confirms versions and reopens historical frames with their original sources. The CLI/API compile source-only manual annotations into versioned mechanisms, support review/retirement and compare small role-graph signatures. Discovery runs now freeze a frame, consent, budget and local catalog, advance one query batch at a time, retain receipts and allow cancellation. Explicitly labelled offline provider-response replay exercises rate-limit fallback; it does not contact public providers. Mechanism and discovery operations are not yet exposed in the browser. Six application-generated cases (01, 02, 03, 04, 07 and 08) pass the unchanged supplied checker. Mapping/validation workspaces, live adapters and export remain planned. No scientific result is claimed by passing a software fixture or confirming a mechanism interpretation.
 
@@ -55,7 +74,7 @@ The HTTP service listens on `127.0.0.1:8820` by default. [docs/api.md](docs/api.
 
 [docs/discovery.md](docs/discovery.md) explains creating, advancing, cancelling and reopening a discovery run. Schema 2 then upgrades to schema 3 for immutable run scope, event history and batch receipts. Runs are driven by explicit CLI/API advance requests, with no hidden background worker. Deep evaluations, priority comparisons and model calls remain unimplemented and their usage stays zero.
 
-## Browser workbench
+## Earlier S07 browser workbench
 
 Install a supported Node runtime (the tested version is **24.22.3**) and npm **12.2.3**. In addition to the Python setup above, build the pinned frontend once:
 
