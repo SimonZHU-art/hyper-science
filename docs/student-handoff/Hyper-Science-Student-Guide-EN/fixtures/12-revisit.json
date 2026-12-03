@@ -1,0 +1,46 @@
+{
+  "case_id": "12-revisit",
+  "title": "Recover a negative finding under a new title and branch after a condition changes",
+  "requirements": [
+    "R10"
+  ],
+  "input": {
+    "scope": "Synthetic classroom fixture for checking software behavior.",
+    "prior_negative": {
+      "id": "NEG-01",
+      "run_id": "RUN-01",
+      "candidate_id": "C-01",
+      "frame_version": 1,
+      "native_id": "N-MOD",
+      "target_role_ids": [
+        "T1",
+        "T2"
+      ],
+      "conditions": {
+        "independent_failures": "present"
+      },
+      "outcome": "insufficient_observed_difference",
+      "revisit_when": "Revisit when correlated road closure samples become available."
+    },
+    "current": {
+      "title": "Follow-up on pre-positioned reserves",
+      "native_id": "N-MOD",
+      "target_role_ids": [
+        "T1",
+        "T2"
+      ],
+      "conditions": {
+        "independent_failures": "present"
+      }
+    },
+    "new_evidence": {
+      "id": "MAT-02",
+      "locator": "Paragraph 1",
+      "observation": "Road closures in the sample are spatially correlated.",
+      "conditions": {
+        "independent_failures": "absent"
+      },
+      "proposed_frame_version": 2
+    }
+  }
+}
