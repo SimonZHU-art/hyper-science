@@ -1,6 +1,2 @@
-* text=auto eol=lf
-# Preserve the supplied fixture/checker bytes, including their CRLF endings.
-fixtures/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
-tools/check.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
-# Preserve the reference's frozen transfer-case hashes on every platform.
+# The contract tests verify the original fixture bytes on Windows and Linux.
 /fixtures/transfer/*.json -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
